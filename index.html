@@ -3,533 +3,386 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hazel Mews — Brand, Commerce & Operations Studio | Portland, OR</title>
-  <meta name="description" content="Hazel Mews is an independent Portland studio helping small businesses, neighborhood retailers, and boutique brands streamline digital commerce, brand systems, and day-to-day operations." />
-  <meta property="og:title" content="Hazel Mews — Brand, Commerce & Operations Studio" />
-  <meta property="og:description" content="Practical brand design, Shopify storefronts, and operational workflows for independent businesses in Portland and beyond." />
+  <title>Hazel Mews — MewsLedger Commerce Reconciliation &amp; Retail Ops Software</title>
+  <meta name="description" content="Hazel Mews builds MewsLedger — deterministic Shopify-to-QuickBooks payout reconciliation, inventory sync, and legacy ERP catalog migration software for independent retail teams." />
+  <meta property="og:title" content="Hazel Mews — Deterministic Commerce Reconciliation Software" />
+  <meta property="og:description" content="MewsLedger reconciles Shopify payouts, partial refunds, FX fees, and QuickBooks Online journals to the exact cent with formal invariant checks." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://hazelmews.com/" />
+  <meta property="og:image" content="https://hazelmews.com/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://hazelmews.com/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #F7F4EE;
-      --surface: #EFEAE0;
-      --card: #FBF9F5;
-      --ink: #1B1A17;
-      --muted: #5F5A52;
-      --line: #DDD5C7;
-      --accent: #3F5243;
-      --accent-warm: #8B6B4F;
-      --max: 1120px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: 16px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-    .serif { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; }
-    a { color: inherit; text-decoration: none; }
-    .container { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(247, 244, 238, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 74px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-    }
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      background: var(--ink);
-      color: var(--bg);
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
-    .brand-name { font-size: 17px; }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .nav-links a:hover { color: var(--ink); }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 500;
-      transition: all 0.2s ease;
-      cursor: pointer;
-      border: 1px solid transparent;
-    }
-    .btn-primary { background: var(--ink); color: var(--bg); }
-    .btn-primary:hover { background: var(--accent); }
-    .btn-ghost { border-color: var(--line); color: var(--ink); background: transparent; }
-    .btn-ghost:hover { border-color: var(--ink); background: var(--card); }
-
-    /* Hero */
-    .hero { padding: 92px 0 76px; border-bottom: 1px solid var(--line); }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 24px;
-    }
-    .eyebrow::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-    h1 {
-      font-family: 'Newsreader', Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(42px, 6vw, 68px);
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      max-width: 860px;
-      margin-bottom: 26px;
-    }
-    h1 em { font-style: italic; color: var(--accent); }
-    .hero-sub {
-      font-size: 18px;
-      color: var(--muted);
-      max-width: 640px;
-      margin-bottom: 36px;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 56px; }
-    .stats-bar {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 24px;
-      padding-top: 32px;
-      border-top: 1px solid var(--line);
-    }
-    .stat-num {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 32px;
-      line-height: 1.1;
-      margin-bottom: 6px;
-    }
-    .stat-label { font-size: 13px; color: var(--muted); }
-
-    /* Sections */
-    section { padding: 84px 0; border-bottom: 1px solid var(--line); }
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
-      margin-bottom: 44px;
-    }
-    .section-kicker {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent-warm);
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-    h2 {
-      font-family: 'Newsreader', Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(30px, 4vw, 42px);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-    }
-    .section-note { max-width: 380px; font-size: 14px; color: var(--muted); }
-
-    /* Services */
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-    .service-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .service-idx { font-size: 12px; color: var(--accent-warm); font-weight: 600; letter-spacing: 0.08em; }
-    .service-card h3 {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 24px;
-      font-weight: 500;
-      margin: 10px 0 12px;
-      line-height: 1.25;
-    }
-    .service-card p { font-size: 14.5px; color: var(--muted); }
-    .pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .pill {
-      font-size: 12px;
-      color: var(--ink);
-      background: var(--surface);
-      padding: 5px 11px;
-      border-radius: 999px;
-    }
-
-    /* Case Studies */
-    .work-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .work-visual {
-      height: 190px;
-      padding: 24px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-      position: relative;
-    }
-    .v-sage { background: linear-gradient(135deg, #E3EAE2 0%, #D4DFD4 100%); }
-    .v-sand { background: linear-gradient(135deg, #EFE5D5 0%, #E2D1BA 100%); }
-    .v-slate { background: linear-gradient(135deg, #E4E6E8 0%, #D3D7DC 100%); }
-    .work-tag {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      background: rgba(251, 249, 245, 0.88);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .work-body { padding: 26px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
-    .work-body h3 { font-family: 'Newsreader', Georgia, serif; font-size: 23px; font-weight: 500; }
-    .work-body p { font-size: 14px; color: var(--muted); flex: 1; }
-    .work-metric {
-      margin-top: 10px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--accent);
-    }
-
-    /* About + Stack */
-    .about-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: start; }
-    .about-copy p { color: var(--muted); margin-bottom: 16px; font-size: 15.5px; }
-    .stack-box {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 28px;
-    }
-    .stack-box h4 {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent-warm);
-      margin-bottom: 16px;
-    }
-    .stack-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 14px;
-    }
-    .stack-row:last-child { border-bottom: none; }
-    .stack-row span:first-child { color: var(--muted); }
-    .stack-row span:last-child { font-weight: 500; text-align: right; }
-
-    /* Contact */
-    .contact-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 48px; align-items: start; }
-    .contact-meta { display: grid; gap: 18px; margin-top: 24px; }
-    .meta-item small { display: block; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
-    .meta-item strong { font-weight: 500; font-size: 15px; }
-    form {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 30px;
-      display: grid;
-      gap: 16px;
-    }
-    label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
-    input, textarea, select {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink);
-      font: inherit;
-      font-size: 14.5px;
-    }
-    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    #form-status { font-size: 13.5px; color: var(--accent); min-height: 20px; }
-
-    /* Footer */
-    footer { padding: 40px 0 54px; font-size: 13.5px; color: var(--muted); }
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    @media (max-width: 860px) {
-      .grid-3, .stats-bar, .about-grid, .contact-grid, .form-row { grid-template-columns: 1fr; }
-      .section-head { flex-direction: column; align-items: flex-start; }
-      .nav-links { display: none; }
-      .hero { padding: 64px 0 56px; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Hazel Mews Studio LLC",
+        "alternateName": "Hazel Mews",
+        "url": "https://hazelmews.com",
+        "logo": "https://hazelmews.com/favicon.svg",
+        "email": "hello@hazelmews.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "NW Glisan St, Pearl District",
+          "addressLocality": "Portland",
+          "addressRegion": "OR",
+          "postalCode": "97209",
+          "addressCountry": "US"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "MewsLedger",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, CLI",
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "USD",
+          "lowPrice": "49",
+          "highPrice": "349"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Hazel Mews Studio LLC"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <a href="#top" class="brand">
+      <a href="/" class="brand">
         <span class="brand-mark">HM</span>
         <span class="brand-name serif">Hazel Mews</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#services">Services</a>
-        <a href="#work">Selected Work</a>
-        <a href="#about">Studio</a>
-        <a href="#contact" class="btn btn-primary">Start a Conversation</a>
+        <a href="/product.html">Product &amp; Architecture</a>
+        <a href="#workbench">Live Demo</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/changelog.html">Changelog</a>
+        <a href="/about.html">About</a>
       </nav>
+      <div class="nav-cta">
+        <a href="#contact" class="btn btn-primary btn-sm">Request 14-Day Trial</a>
+      </div>
     </div>
   </header>
 
-  <main id="top">
+  <main>
     <section class="hero">
       <div class="container">
-        <div class="eyebrow">Portland, Oregon &middot; Independent SMB Studio</div>
-        <h1>Thoughtful commerce &amp; <em>calm operations</em> for independent businesses.</h1>
-        <p class="hero-sub">
-          Hazel Mews partners with boutique retailers, neighborhood makers, and small service teams to build enduring Shopify storefronts, cohesive brand systems, and practical back-office workflows.
-        </p>
-        <div class="hero-actions">
-          <a href="#contact" class="btn btn-primary">Book an Intro Call</a>
-          <a href="#work" class="btn btn-ghost">Explore Selected Work</a>
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">MewsLedger v1.4 &middot; Portland, Oregon</div>
+            <h1>Deterministic ledger software for <em>independent retail.</em></h1>
+            <p class="hero-sub">
+              MewsLedger reconciles Shopify payouts, partial refunds, wholesale invoices, and QuickBooks Online journals down to exact integer micro-units — so small teams close the books in minutes instead of untangling broken spreadsheets.
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary">Start a 14-Day Free Trial</a>
+              <a href="#workbench" class="btn btn-ghost">Try Interactive Verifier</a>
+            </div>
+            <div class="hero-proof">
+              <span>Shopify &amp; QuickBooks Online native</span>
+              <span>Gusto payroll class sync</span>
+              <span>Zero floating-point drift</span>
+            </div>
+          </div>
+
+          <figure class="hero-photo-frame">
+            <img src="/assets/hero-studio.jpg" alt="Independent retail studio desk with stoneware ceramics, folded linen, and a laptop running MewsLedger payout reconciliation" width="1440" height="900" />
+            <figcaption class="hero-photo-caption">
+              <span>Built in Portland's Pearl District for teams of 2–50</span>
+              <span class="mono">v1.4.2 &middot; QBO + Shopify</span>
+            </figcaption>
+          </figure>
         </div>
+
         <div class="stats-bar">
           <div>
-            <div class="stat-num">24+</div>
-            <div class="stat-label">Independent retail &amp; studio clients</div>
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Double-entry zero-sum invariant checked before every post</div>
           </div>
           <div>
             <div class="stat-num">11 hrs</div>
-            <div class="stat-label">Average weekly admin time saved</div>
+            <div class="stat-label">Average weekly bookkeeping time recovered per store</div>
           </div>
           <div>
-            <div class="stat-num">98%</div>
-            <div class="stat-label">Client retention across annual retainers</div>
+            <div class="stat-num">0.00&cent;</div>
+            <div class="stat-label">Rounding variance across CAD/USD FX &amp; split refunds</div>
           </div>
           <div>
-            <div class="stat-num">PDX</div>
-            <div class="stat-label">Based in the Pearl District, working across North America</div>
+            <div class="stat-num">24+</div>
+            <div class="stat-label">Independent Pacific Northwest &amp; North American retailers</div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="services">
+    <section id="workbench">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-kicker">Capabilities</div>
-            <h2>Built for teams of two to twenty.</h2>
+            <div class="kicker">Interactive Product Preview</div>
+            <h2>Inspect a live reconciliation batch.</h2>
           </div>
           <p class="section-note">
-            No bloated enterprise retainers. We deliver clear systems your team can actually run on Monday morning.
+            Switch between sample merchant payout windows or inject a common FX/refund mismatch to see how MewsLedger blocks silent drift before posting to QuickBooks Online.
           </p>
         </div>
+
+        <div class="workbench" role="region" aria-label="MewsLedger Interactive Reconciliation Workbench">
+          <div class="wb-top">
+            <div class="wb-title">
+              <span class="wb-dot" id="wb-dot"></span>
+              <span class="mono" id="wb-batch-label">MewsLedger // Batch SH-2026-1221</span>
+            </div>
+            <div class="wb-tabs" role="tablist" aria-label="Sample merchant batches">
+              <button type="button" class="wb-tab active" data-batch="alder" role="tab" aria-selected="true">Alder &amp; Loom (48 orders)</button>
+              <button type="button" class="wb-tab" data-batch="glisan" role="tab" aria-selected="false">Glisan Roasters (B2B + Sub)</button>
+              <button type="button" class="wb-tab" data-batch="willamette" role="tab" aria-selected="false">Willamette Paper (POS + Web)</button>
+            </div>
+          </div>
+
+          <div class="wb-body">
+            <div class="wb-table-wrap">
+              <table class="wb-table">
+                <thead>
+                  <tr>
+                    <th>QBO Account</th>
+                    <th>Source Signal</th>
+                    <th>Debit</th>
+                    <th>Credit</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="wb-rows"></tbody>
+              </table>
+            </div>
+
+            <div class="wb-side">
+              <div>
+                <div class="kicker" style="margin-bottom: 8px;">Invariant Verification Log</div>
+                <div class="wb-log mono" id="wb-log"></div>
+              </div>
+              <div class="wb-controls">
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-drift">Simulate FX / Refund Drift</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-match">Run Deterministic Match</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="platform">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Platform Capabilities</div>
+            <h2>Engineered for retail finance, not fragile webhooks.</h2>
+          </div>
+          <p class="section-note">
+            Read the full technical specification on our <a href="/product.html" style="text-decoration: underline; color: var(--ink);">Product &amp; Architecture page</a>.
+          </p>
+        </div>
+
         <div class="grid-3">
-          <article class="service-card">
+          <article class="card">
             <div>
-              <div class="service-idx">01 / COMMERCE</div>
-              <h3>Digital Storefronts &amp; Shopify</h3>
-              <p>Fast, editorial storefronts designed to convert without gimmicks. Catalog structure, merchandising collections, checkout tuning, and fulfillment handoffs.</p>
+              <div class="card-idx">01 / PAYOUT RECONCILIATION</div>
+              <h3 style="margin: 10px 0 12px;">Shopify &harr; QuickBooks Clearing</h3>
+              <p>Breaks every lump-sum bank deposit into gross sales, shipping collected, sales tax payable, partial refunds, gateway fees, and FX spread using 64-bit integer micro-units.</p>
             </div>
             <div class="pill-list">
-              <span class="pill">Shopify Plus &amp; Core</span>
-              <span class="pill">Catalog Cleanup</span>
-              <span class="pill">Email Flows</span>
+              <span class="pill">Shopify Payments</span>
+              <span class="pill">Shop Pay Installments</span>
+              <span class="pill">QBO Draft Journals</span>
             </div>
           </article>
-          <article class="service-card">
+
+          <article class="card">
             <div>
-              <div class="service-idx">02 / BRAND</div>
-              <h3>Identity &amp; Client Collateral</h3>
-              <p>Quiet, recognizable visual systems for retail packaging, wholesale lookbooks, client proposals, and web typography that hold up for years.</p>
+              <div class="card-idx">02 / MIGRATION COMPILER</div>
+              <h3 style="margin: 10px 0 12px;">Legacy POS &amp; ERP Migration</h3>
+              <p>Use <span class="mono">mews-migrate</span> to compile messy Lightspeed, Square, or QuickBooks Desktop IIF exports into deduplicated Shopify SKUs and verified COGS cost layers.</p>
             </div>
             <div class="pill-list">
-              <span class="pill">Brand Guidelines</span>
-              <span class="pill">Packaging</span>
-              <span class="pill">Proposal Kits</span>
+              <span class="pill">AST Schema Passes</span>
+              <span class="pill">Dry-Run Proofs</span>
+              <span class="pill">Rollback Snapshots</span>
             </div>
           </article>
-          <article class="service-card">
+
+          <article class="card">
             <div>
-              <div class="service-idx">03 / OPERATIONS</div>
-              <h3>SMB Workflow &amp; AI Automation</h3>
-              <p>Connecting storefronts, bookkeeping, payroll, and customer inbox triage so founders spend less time copying numbers between spreadsheets.</p>
+              <div class="card-idx">03 / AUDIT &amp; OPS HYGIENE</div>
+              <h3 style="margin: 10px 0 12px;">AI Discrepancy Triage &amp; Gusto Sync</h3>
+              <p>Read-only AI triage explains unexpected gateway holdbacks in plain English while strict code gates protect posted ledgers. Allocate Gusto store payroll cleanly by location class.</p>
             </div>
             <div class="pill-list">
-              <span class="pill">QuickBooks Sync</span>
-              <span class="pill">Inventory Reporting</span>
-              <span class="pill">AI Support Drafts</span>
+              <span class="pill">CPA Audit Bundles</span>
+              <span class="pill">Gusto Class Sync</span>
+              <span class="pill">Cycle-Count Guards</span>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="work">
+    <section id="customers">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-kicker">Selected Work</div>
-            <h2>Recent client partnerships.</h2>
+            <div class="kicker">Customer Deployments</div>
+            <h2>Trusted by neighborhood shops with real SKUs.</h2>
           </div>
           <p class="section-note">
-            A snapshot of practical storefront redesigns and back-office overhauls shipped over the last twelve months.
+            From ceramics showrooms to specialty roasteries and independent binderies running hybrid retail, wholesale, and online storefronts.
           </p>
         </div>
-        <div class="grid-3">
-          <article class="work-card">
-            <div class="work-visual v-sage">
-              <svg width="88" height="88" viewBox="0 0 88 88" fill="none" aria-hidden="true">
-                <rect x="10" y="16" width="44" height="56" rx="8" stroke="#3F5243" stroke-width="2"/>
-                <circle cx="58" cy="34" r="18" fill="#3F5243" fill-opacity="0.18" stroke="#3F5243" stroke-width="2"/>
-              </svg>
-              <span class="work-tag">Home Goods &middot; Shopify</span>
+
+        <article class="card" style="margin-bottom: 24px;">
+          <div class="grid-2" style="align-items: center; gap: 32px;">
+            <div>
+              <div class="story-tag">Featured Case Study &middot; Home Goods &middot; 420 SKUs</div>
+              <h3 style="margin: 8px 0 12px; font-size: 28px;">Alder &amp; Loom Goods</h3>
+              <p>Migrated four years of legacy POS inventory and consolidated Shopify retail + wholesale orders onto MewsLedger. Automated weekly QuickBooks Online payout clearing eliminated Friday-night manual CSV matching completely.</p>
+              <div class="story-metric" style="border-top: none; padding-top: 12px;">8 hrs/week bookkeeping recovered &middot; 0 unmatched payouts across Q1–Q4 2026</div>
             </div>
-            <div class="work-body">
-              <h3>Alder &amp; Loom Goods</h3>
-              <p>Rebuilt a 420-SKU ceramic and linen storefront, consolidated wholesale ordering, and automated weekly QuickBooks payout reconciliation.</p>
-              <div class="work-metric">+34% mobile conversion &middot; 8 hrs/wk saved</div>
+            <div class="spec-box mono" style="font-size: 12.5px;">
+<span class="dim"># Alder &amp; Loom — 2026 Fiscal Reconciliation Summary</span>
+Payout Batches Verified : <span class="ok">156 / 156</span>
+Split Tender Edge Cases : <span class="ok">41 resolved deterministically</span>
+Legacy SKUs Normalized  : <span class="ok">420 active, 18 archived</span>
+Audit Package Hash      : <span class="kw">sha256:4a91...c80e</span>
             </div>
-          </article>
-          <article class="work-card">
-            <div class="work-visual v-sand">
-              <svg width="88" height="88" viewBox="0 0 88 88" fill="none" aria-hidden="true">
-                <circle cx="44" cy="44" r="28" stroke="#8B6B4F" stroke-width="2"/>
-                <path d="M24 52c10-14 30-14 40 0" stroke="#8B6B4F" stroke-width="2"/>
-                <circle cx="44" cy="32" r="5" fill="#8B6B4F"/>
-              </svg>
-              <span class="work-tag">Specialty Coffee &middot; Ops</span>
+          </div>
+        </article>
+
+        <div class="grid-2">
+          <article class="story-card">
+            <div class="story-photo">
+              <img src="/assets/customer-roasters.jpg" alt="Glisan Roasters specialty coffee packaging room with kraft bags on walnut shelves" width="960" height="720" loading="lazy" />
             </div>
-            <div class="work-body">
+            <div class="story-body">
+              <div class="story-tag">Specialty Coffee &middot; Subscriptions + Wholesale</div>
               <h3>Glisan Roasters</h3>
-              <p>Redesigned subscription cadence and built an internal roast-schedule dashboard syncing Shopify recurring orders with cafe inventory.</p>
-              <div class="work-metric">22% drop in churn &middot; zero missed wholesale drops</div>
+              <p>Connected Shopify recurring roast subscriptions and wholesale Net-30 ACH invoices directly to QuickBooks Online Accounts Receivable with automatic cafe-vs-roastery payroll class allocation via Gusto.</p>
+              <div class="story-metric">100% ACH invoice parity &middot; 22% faster monthly close</div>
             </div>
           </article>
-          <article class="work-card">
-            <div class="work-visual v-slate">
-              <svg width="88" height="88" viewBox="0 0 88 88" fill="none" aria-hidden="true">
-                <rect x="14" y="20" width="60" height="48" rx="6" stroke="#1B1A17" stroke-width="2"/>
-                <line x1="26" y1="36" x2="62" y2="36" stroke="#1B1A17" stroke-width="2"/>
-                <line x1="26" y1="48" x2="50" y2="48" stroke="#1B1A17" stroke-width="2"/>
-              </svg>
-              <span class="work-tag">Stationery &middot; Brand + Web</span>
+
+          <article class="story-card">
+            <div class="story-photo">
+              <img src="/assets/customer-paper.jpg" alt="Willamette Paper Co. bookbinding bench with linen-bound notebooks, brass ruler, and shipping cartons" width="960" height="720" loading="lazy" />
             </div>
-            <div class="work-body">
+            <div class="story-body">
+              <div class="story-tag">Fine Stationery &middot; Custom Bindery + Retail</div>
               <h3>Willamette Paper Co.</h3>
-              <p>Created a tactile editorial identity, seasonal lookbook templates, and a unified customer-inquiry inbox workflow for a 9-person bindery.</p>
-              <div class="work-metric">3.1x faster quote turnaround</div>
+              <p>Used <span class="mono">mews-migrate</span> to unify 1,100 paper-weight and binding variants from QuickBooks Desktop into Shopify, then automated daily deposit clearing and custom-order deposit liabilities.</p>
+              <div class="story-metric">3.1x faster quote-to-ledger turnaround &middot; zero stock oversells</div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="about">
-      <div class="container about-grid">
-        <div class="about-copy">
-          <div class="section-kicker">About Hazel Mews</div>
-          <h2 style="margin-bottom: 20px;">Small by design, senior on every project.</h2>
-          <p>
-            Founded in Portland's Pearl District, Hazel Mews works directly with founders, shopkeepers, and operations leads who care deeply about craft but don't have time to manage five separate agencies.
-          </p>
-          <p>
-            We combine clear design sensibilities with hands-on operations engineering — connecting everyday business tools like Shopify, QuickBooks, Gusto, and modern AI assistants into dependable workflows that scale calmly.
-          </p>
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Simple SaaS Pricing</div>
+            <h2>Predictable plans, 14-day free trial.</h2>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <button type="button" class="wb-tab active" id="bill-monthly">Monthly</button>
+            <button type="button" class="wb-tab" id="bill-annual">Annual (Save 20%)</button>
+          </div>
         </div>
-        <aside class="stack-box" aria-label="Studio facts">
-          <h4>Studio Profile</h4>
-          <div class="stack-row"><span>Legal Entity</span><span>Hazel Mews Studio LLC</span></div>
-          <div class="stack-row"><span>Location</span><span>Pearl District, Portland, OR</span></div>
-          <div class="stack-row"><span>Core Focus</span><span>SMB Retail, Brand &amp; Ops</span></div>
-          <div class="stack-row"><span>Daily Tooling</span><span>Shopify, QuickBooks, Gusto, Notion</span></div>
-          <div class="stack-row"><span>Primary Contact</span><span>hello@hazelmews.com</span></div>
-        </aside>
+
+        <div class="grid-3">
+          <article class="card pricing-card">
+            <div>
+              <div class="card-idx">STARTER</div>
+              <div class="price-num" data-monthly="49" data-annual="39">$49<span> / mo</span></div>
+              <p>For single-storefront independent shops reconciling daily Shopify payouts into QuickBooks Online.</p>
+              <ul class="feature-list">
+                <li>Up to 1,000 orders / month</li>
+                <li>1 Shopify store + 1 QBO company</li>
+                <li>Deterministic payout &amp; fee clearing</li>
+                <li>Downloadable CPA audit snapshots</li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn btn-ghost" style="width: 100%;">Start 14-Day Trial</a>
+          </article>
+
+          <article class="card pricing-card featured">
+            <div>
+              <div class="card-idx" style="color: var(--accent);">GROWTH &middot; MOST POPULAR</div>
+              <div class="price-num" data-monthly="149" data-annual="119">$149<span> / mo</span></div>
+              <p>For growing retail + wholesale brands needing multi-currency FX splitting, B2B invoices, and AI triage.</p>
+              <ul class="feature-list">
+                <li>Up to 10,000 orders / month</li>
+                <li>Shopify B2B, POS &amp; Gusto payroll classes</li>
+                <li>Read-only AI variance root-cause triage</li>
+                <li><span class="mono">mews-migrate</span> ERP compiler CLI access</li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn btn-primary" style="width: 100%;">Start 14-Day Trial</a>
+          </article>
+
+          <article class="card pricing-card">
+            <div>
+              <div class="card-idx">MULTI-LOCATION</div>
+              <div class="price-num" data-monthly="349" data-annual="279">$349<span> / mo</span></div>
+              <p>For multi-store retail groups and studio collectives managing multiple warehouses and legal entities.</p>
+              <ul class="feature-list">
+                <li>Unlimited orders &amp; up to 5 stores</li>
+                <li>Multi-warehouse COGS lot verification</li>
+                <li>Dedicated onboarding engineer in PDX</li>
+                <li>Custom ERP schema migration proofs</li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn btn-ghost" style="width: 100%;">Talk to Engineering</a>
+          </article>
+        </div>
       </div>
     </section>
 
     <section id="contact" style="border-bottom: none;">
       <div class="container contact-grid">
         <div>
-          <div class="section-kicker">Contact</div>
-          <h2>Tell us what you are building.</h2>
-          <p style="color: var(--muted); margin-top: 14px; max-width: 420px;">
-            We take on two new studio engagements per quarter. Send a brief note about your store or operations goals and we will reply within one business day.
+          <div class="kicker">Start Your Workspace</div>
+          <h2>Try MewsLedger on a real payout window.</h2>
+          <p style="color: var(--muted); margin-top: 14px; max-width: 430px;">
+            Request a 14-day sandboxed trial or send a sample anonymized export for a free dry-run reconciliation check. An engineer in Portland replies within one business day.
           </p>
           <div class="contact-meta">
             <div class="meta-item">
-              <small>General &amp; New Projects</small>
+              <small>Sales &amp; Trial Onboarding</small>
               <strong><a href="mailto:hello@hazelmews.com">hello@hazelmews.com</a></strong>
             </div>
             <div class="meta-item">
-              <small>Studio Address</small>
-              <strong>NW Glisan St, Pearl District, Portland, OR 97209</strong>
+              <small>Engineering &amp; Research</small>
+              <strong><a href="mailto:xiao@hazelmews.com">xiao@hazelmews.com</a></strong>
             </div>
             <div class="meta-item">
-              <small>Working Hours</small>
-              <strong>Monday – Friday, 9:00 AM – 5:30 PM PT</strong>
+              <small>Headquarters</small>
+              <strong>Hazel Mews Studio LLC &middot; NW Glisan St, Portland, OR 97209</strong>
             </div>
           </div>
         </div>
+
         <form id="contact-form">
           <div class="form-row">
             <div>
@@ -538,23 +391,33 @@
             </div>
             <div>
               <label for="email">Work Email</label>
-              <input id="email" name="email" type="email" placeholder="jordan@company.com" required />
+              <input id="email" name="email" type="email" placeholder="jordan@yourstore.com" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="stack">Primary Stack</label>
+              <select id="stack" name="stack">
+                <option>Shopify + QuickBooks Online</option>
+                <option>Shopify POS + Gusto + QBO</option>
+                <option>Legacy ERP / Lightspeed Migration</option>
+                <option>Research / Technical Partnership</option>
+              </select>
+            </div>
+            <div>
+              <label for="volume">Monthly Orders</label>
+              <select id="volume" name="volume">
+                <option>Under 1,000 / mo (Starter)</option>
+                <option>1,000 – 10,000 / mo (Growth)</option>
+                <option>10,000+ / mo (Multi-Location)</option>
+              </select>
             </div>
           </div>
           <div>
-            <label for="topic">How can we help?</label>
-            <select id="topic" name="topic">
-              <option>Shopify Storefront &amp; Redesign</option>
-              <option>Brand Identity &amp; Collateral</option>
-              <option>SMB Operations &amp; Workflow Automation</option>
-              <option>Advisory / General Inquiry</option>
-            </select>
+            <label for="message">What would you like to reconcile or migrate?</label>
+            <textarea id="message" name="message" rows="4" placeholder="Share a bit about your storefront, accounting setup, or migration timeline..." required></textarea>
           </div>
-          <div>
-            <label for="message">Project Details</label>
-            <textarea id="message" name="message" rows="4" placeholder="Share a bit about your business, timeline, and what you'd like to streamline..." required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary" style="justify-self: start;">Send Inquiry</button>
+          <button type="submit" class="btn btn-primary" style="justify-self: start;">Request Workspace Access</button>
           <div id="form-status" role="status" aria-live="polite"></div>
         </form>
       </div>
@@ -562,22 +425,163 @@
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <div>&copy; 2026 Hazel Mews Studio LLC &middot; Portland, Oregon</div>
-      <div>
-        <a href="mailto:hello@hazelmews.com">hello@hazelmews.com</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="/" class="brand" style="margin-bottom: 12px;">
+            <span class="brand-mark">HM</span>
+            <span class="brand-name serif">Hazel Mews</span>
+          </a>
+          <p style="max-width: 280px;">Deterministic commerce reconciliation and operations software built in Portland's Pearl District for independent retail teams.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/product.html">MewsLedger Architecture</a></li>
+            <li><a href="#workbench">Interactive Verifier</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="/changelog.html">Changelog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/about.html">About Hazel Mews</a></li>
+            <li><a href="#customers">Customer Deployments</a></li>
+            <li><a href="#contact">Request Trial</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal &amp; Contact</h4>
+          <ul>
+            <li><a href="/privacy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms of Service</a></li>
+            <li><a href="mailto:hello@hazelmews.com">hello@hazelmews.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 Hazel Mews Studio LLC &middot; NW Glisan St, Portland, OR 97209</div>
+        <div class="mono" style="font-size: 12px;">MewsLedger v1.4.2 &middot; All systems operational</div>
       </div>
     </div>
   </footer>
 
   <script>
-    document.getElementById('contact-form').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = document.getElementById('name').value.trim();
-      var status = document.getElementById('form-status');
-      status.textContent = 'Thank you, ' + (name || 'friend') + '. Your note has been received — we will follow up from hello@hazelmews.com within one business day.';
-      this.reset();
-    });
+    (function () {
+      var batches = {
+        alder: {
+          label: "MewsLedger // Batch SH-2026-1221 (Alder & Loom)",
+          rows: [
+            ["1040 · Shopify Clearing", "Net Bank Deposit", "$17,642.85", "—", "Matched"],
+            ["6120 · Merchant Processing Fees", "Shopify Payments (2.6% + 30¢)", "$511.25", "—", "Matched"],
+            ["4090 · Returns & Allowances", "3 Partial Ceramic Refunds", "$275.00", "—", "Matched"],
+            ["4010 · Retail Product Sales", "48 Captured Orders (Gross)", "—", "$17,290.00", "Matched"],
+            ["2150 · Sales Tax & Shipping", "OR/WA Tax + Carrier Labels", "—", "$1,139.10", "Matched"]
+          ],
+          driftRow: ["6125 · FX Conversion Spread", "Unmapped CAD Refund Delta", "$14.62", "—", "Blocked"],
+          cleanLog: "[verify] int64 micro-unit sum: 18,429,100,000 == 18,429,100,000\n[guard]  refund_ceiling: PASS (3/3 bounded)\n[guard]  fx_spread: PASS (0.00¢ drift)\n[hash]   sha256:8d3a91c4...f19c\nSTATUS:  READY TO POST -> QBO Draft #JE-1221-A",
+          driftLog: "[BLOCKED] Double-entry invariant violated!\nvariance: -$14.62 (-14,620,000 micro-units)\n[triage]  Order #AL-4912 settled in CAD; gateway fee clawback unmapped to QBO 6125.\nACTION:   Posting halted. Click 'Run Deterministic Match' to split FX spread."
+        },
+        glisan: {
+          label: "MewsLedger // Batch SH-2026-1219 (Glisan Roasters)",
+          rows: [
+            ["1040 · Shopify + ACH Clearing", "Sub Payout + 4 B2B ACH", "$11,940.40", "—", "Matched"],
+            ["6120 · Payment & ACH Fees", "Stripe + Shopify Recurring", "$294.60", "—", "Matched"],
+            ["4020 · Subscription Revenue", "218 Weekly Roast Boxes", "—", "$8,415.00", "Matched"],
+            ["1200 · Wholesale A/R Clearing", "Net-30 Cafe Invoices Paid", "—", "$3,820.00", "Matched"]
+          ],
+          driftRow: ["1200 · Wholesale A/R Clearing", "Short-paid Invoice #GR-884", "$42.00", "—", "Blocked"],
+          cleanLog: "[verify] int64 micro-unit sum: 12,235,000,000 == 12,235,000,000\n[guard]  b2b_ach_parity: PASS (4/4 invoices closed)\n[guard]  gusto_class: Roastery-01 isolated\n[hash]   sha256:3c7e04b1...a204\nSTATUS:  READY TO POST -> QBO Draft #JE-1219-B",
+          driftLog: "[BLOCKED] Wholesale A/R short-payment detected!\nvariance: -$42.00 (-42,000,000 micro-units)\n[triage]  Cafe buyer deducted damaged 5lb bag credit memo #CM-19 on ACH wire.\nACTION:   Posting halted. Click 'Run Deterministic Match' to link Credit Memo #CM-19."
+        },
+        willamette: {
+          label: "MewsLedger // Batch SH-2026-1216 (Willamette Paper Co.)",
+          rows: [
+            ["1040 · POS + Web Clearing", "Combined Daily Settlement", "$6,318.20", "—", "Matched"],
+            ["6120 · POS Terminal Fees", "Card-Present + Online", "$161.80", "—", "Matched"],
+            ["2310 · Custom Order Deposits", "Deferred Bindery Retainers", "—", "$1,450.00", "Matched"],
+            ["4010 · Stationery & Notebooks", "92 Retail & Bindery SKUs", "—", "$5,030.00", "Matched"]
+          ],
+          driftRow: ["2310 · Custom Order Deposits", "Split Gift-Card POS Tender", "$25.00", "—", "Blocked"],
+          cleanLog: "[verify] int64 micro-unit sum: 6,480,000,000 == 6,480,000,000\n[guard]  deferred_liability: PASS (4 custom jobs tracked)\n[guard]  inventory_bounds: PASS (0 negative lots)\n[hash]   sha256:9b12f08e...e771\nSTATUS:  READY TO POST -> QBO Draft #JE-1216-W",
+          driftLog: "[BLOCKED] Split POS tender mismatch!\nvariance: -$25.00 (-25,000,000 micro-units)\n[triage]  POS Order #WP-2091 redeemed $25 store gift card against liability account 2320.\nACTION:   Posting halted. Click 'Run Deterministic Match' to route gift-card clearing."
+        }
+      };
+
+      var currentKey = "alder";
+      var hasDrift = false;
+      var rowsEl = document.getElementById("wb-rows");
+      var logEl = document.getElementById("wb-log");
+      var labelEl = document.getElementById("wb-batch-label");
+      var dotEl = document.getElementById("wb-dot");
+
+      function render() {
+        var b = batches[currentKey];
+        labelEl.textContent = b.label;
+        var list = hasDrift ? b.rows.concat([b.driftRow]) : b.rows;
+        rowsEl.innerHTML = list.map(function (r) {
+          var isBlocked = r[4] === "Blocked";
+          var cls = isBlocked ? "badge badge-warn" : "badge badge-ok";
+          return "<tr>" +
+            "<td style='font-weight:500;'>" + r[0] + "</td>" +
+            "<td style='color:var(--muted);'>" + r[1] + "</td>" +
+            "<td class='mono'>" + r[2] + "</td>" +
+            "<td class='mono'>" + r[3] + "</td>" +
+            "<td><span class='" + cls + "'>" + r[4] + "</span></td>" +
+            "</tr>";
+        }).join("");
+        logEl.textContent = hasDrift ? b.driftLog : b.cleanLog;
+        dotEl.style.background = hasDrift ? "#B45309" : "#364B3C";
+      }
+
+      document.querySelectorAll(".wb-tab[data-batch]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".wb-tab[data-batch]").forEach(function (t) {
+            t.classList.remove("active");
+            t.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          currentKey = btn.getAttribute("data-batch");
+          hasDrift = false;
+          render();
+        });
+      });
+
+      document.getElementById("btn-drift").addEventListener("click", function () {
+        hasDrift = true;
+        render();
+      });
+      document.getElementById("btn-match").addEventListener("click", function () {
+        hasDrift = false;
+        render();
+      });
+      render();
+
+      // Billing toggle
+      var mBtn = document.getElementById("bill-monthly");
+      var aBtn = document.getElementById("bill-annual");
+      function setBilling(annual) {
+        mBtn.classList.toggle("active", !annual);
+        aBtn.classList.toggle("active", annual);
+        document.querySelectorAll(".price-num").forEach(function (el) {
+          var v = annual ? el.getAttribute("data-annual") : el.getAttribute("data-monthly");
+          el.innerHTML = "$" + v + "<span> / mo" + (annual ? " (billed annually)" : "") + "</span>";
+        });
+      }
+      mBtn.addEventListener("click", function () { setBilling(false); });
+      aBtn.addEventListener("click", function () { setBilling(true); });
+
+      // Contact form
+      document.getElementById("contact-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = document.getElementById("name").value.trim();
+        var status = document.getElementById("form-status");
+        status.textContent = "Thank you, " + (name || "friend") + ". Your trial request has been logged — our Portland engineering team will follow up from hello@hazelmews.com within one business day.";
+        this.reset();
+      });
+    })();
   </script>
 </body>
 </html>
