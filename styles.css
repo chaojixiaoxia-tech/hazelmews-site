@@ -30,7 +30,7 @@ body {
 .serif { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; }
 .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
 a { color: inherit; text-decoration: none; }
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
 .container { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
 
 /* Header */
@@ -379,6 +379,7 @@ section { padding: 80px 0; border-bottom: 1px solid var(--line); }
   font-size: 13px;
   line-height: 1.65;
   overflow-x: auto;
+  white-space: pre-wrap;
 }
 .spec-box .dim { color: #9E978B; }
 .spec-box .ok { color: #8FC09B; }
