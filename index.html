@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hazel Mews — Brand, Commerce & Operations Studio | Portland, OR</title>
+  <meta name="description" content="Hazel Mews is an independent Portland studio helping small businesses, neighborhood retailers, and boutique brands streamline digital commerce, brand systems, and day-to-day operations." />
+  <meta property="og:title" content="Hazel Mews — Brand, Commerce & Operations Studio" />
+  <meta property="og:description" content="Practical brand design, Shopify storefronts, and operational workflows for independent businesses in Portland and beyond." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hazelmews.com/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F4EE;
+      --surface: #EFEAE0;
+      --card: #FBF9F5;
+      --ink: #1B1A17;
+      --muted: #5F5A52;
+      --line: #DDD5C7;
+      --accent: #3F5243;
+      --accent-warm: #8B6B4F;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 244, 238, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .brand-name { font-size: 17px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--ink); color: var(--bg); }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-ghost { border-color: var(--line); color: var(--ink); background: transparent; }
+    .btn-ghost:hover { border-color: var(--ink); background: var(--card); }
+
+    /* Hero */
+    .hero { padding: 92px 0 76px; border-bottom: 1px solid var(--line); }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      max-width: 860px;
+      margin-bottom: 26px;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 36px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 56px; }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+    }
+    .stat-num {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 32px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .stat-label { font-size: 13px; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 84px 0; border-bottom: 1px solid var(--line); }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 44px;
+    }
+    .section-kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-warm);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .section-note { max-width: 380px; font-size: 14px; color: var(--muted); }
+
+    /* Services */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .service-idx { font-size: 12px; color: var(--accent-warm); font-weight: 600; letter-spacing: 0.08em; }
+    .service-card h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 24px;
+      font-weight: 500;
+      margin: 10px 0 12px;
+      line-height: 1.25;
+    }
+    .service-card p { font-size: 14.5px; color: var(--muted); }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .pill {
+      font-size: 12px;
+      color: var(--ink);
+      background: var(--surface);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* Case Studies */
+    .work-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .work-visual {
+      height: 190px;
+      padding: 24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .v-sage { background: linear-gradient(135deg, #E3EAE2 0%, #D4DFD4 100%); }
+    .v-sand { background: linear-gradient(135deg, #EFE5D5 0%, #E2D1BA 100%); }
+    .v-slate { background: linear-gradient(135deg, #E4E6E8 0%, #D3D7DC 100%); }
+    .work-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: rgba(251, 249, 245, 0.88);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .work-body { padding: 26px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .work-body h3 { font-family: 'Newsreader', Georgia, serif; font-size: 23px; font-weight: 500; }
+    .work-body p { font-size: 14px; color: var(--muted); flex: 1; }
+    .work-metric {
+      margin-top: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    /* About + Stack */
+    .about-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: start; }
+    .about-copy p { color: var(--muted); margin-bottom: 16px; font-size: 15.5px; }
+    .stack-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .stack-box h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-warm);
+      margin-bottom: 16px;
+    }
+    .stack-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .stack-row:last-child { border-bottom: none; }
+    .stack-row span:first-child { color: var(--muted); }
+    .stack-row span:last-child { font-weight: 500; text-align: right; }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 48px; align-items: start; }
+    .contact-meta { display: grid; gap: 18px; margin-top: 24px; }
+    .meta-item small { display: block; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+    .meta-item strong { font-weight: 500; font-size: 15px; }
+    form {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 30px;
+      display: grid;
+      gap: 16px;
+    }
+    label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+    input, textarea, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14.5px;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    #form-status { font-size: 13.5px; color: var(--accent); min-height: 20px; }
+
+    /* Footer */
+    footer { padding: 40px 0 54px; font-size: 13.5px; color: var(--muted); }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .grid-3, .stats-bar, .about-grid, .contact-grid, .form-row { grid-template-columns: 1fr; }
+      .section-head { flex-direction: column; align-items: flex-start; }
+      .nav-links { display: none; }
+      .hero { padding: 64px 0 56px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <span class="brand-mark">HM</span>
+        <span class="brand-name serif">Hazel Mews</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#work">Selected Work</a>
+        <a href="#about">Studio</a>
+        <a href="#contact" class="btn btn-primary">Start a Conversation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Portland, Oregon &middot; Independent SMB Studio</div>
+        <h1>Thoughtful commerce &amp; <em>calm operations</em> for independent businesses.</h1>
+        <p class="hero-sub">
+          Hazel Mews partners with boutique retailers, neighborhood makers, and small service teams to build enduring Shopify storefronts, cohesive brand systems, and practical back-office workflows.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Book an Intro Call</a>
+          <a href="#work" class="btn btn-ghost">Explore Selected Work</a>
+        </div>
+        <div class="stats-bar">
+          <div>
+            <div class="stat-num">24+</div>
+            <div class="stat-label">Independent retail &amp; studio clients</div>
+          </div>
+          <div>
+            <div class="stat-num">11 hrs</div>
+            <div class="stat-label">Average weekly admin time saved</div>
+          </div>
+          <div>
+            <div class="stat-num">98%</div>
+            <div class="stat-label">Client retention across annual retainers</div>
+          </div>
+          <div>
+            <div class="stat-num">PDX</div>
+            <div class="stat-label">Based in the Pearl District, working across North America</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Capabilities</div>
+            <h2>Built for teams of two to twenty.</h2>
+          </div>
+          <p class="section-note">
+            No bloated enterprise retainers. We deliver clear systems your team can actually run on Monday morning.
+          </p>
+        </div>
+        <div class="grid-3">
+          <article class="service-card">
+            <div>
+              <div class="service-idx">01 / COMMERCE</div>
+              <h3>Digital Storefronts &amp; Shopify</h3>
+              <p>Fast, editorial storefronts designed to convert without gimmicks. Catalog structure, merchandising collections, checkout tuning, and fulfillment handoffs.</p>
+            </div>
+            <div class="pill-list">
+              <span class="pill">Shopify Plus &amp; Core</span>
+              <span class="pill">Catalog Cleanup</span>
+              <span class="pill">Email Flows</span>
+            </div>
+          </article>
+          <article class="service-card">
+            <div>
+              <div class="service-idx">02 / BRAND</div>
+              <h3>Identity &amp; Client Collateral</h3>
+              <p>Quiet, recognizable visual systems for retail packaging, wholesale lookbooks, client proposals, and web typography that hold up for years.</p>
+            </div>
+            <div class="pill-list">
+              <span class="pill">Brand Guidelines</span>
+              <span class="pill">Packaging</span>
+              <span class="pill">Proposal Kits</span>
+            </div>
+          </article>
+          <article class="service-card">
+            <div>
+              <div class="service-idx">03 / OPERATIONS</div>
+              <h3>SMB Workflow &amp; AI Automation</h3>
+              <p>Connecting storefronts, bookkeeping, payroll, and customer inbox triage so founders spend less time copying numbers between spreadsheets.</p>
+            </div>
+            <div class="pill-list">
+              <span class="pill">QuickBooks Sync</span>
+              <span class="pill">Inventory Reporting</span>
+              <span class="pill">AI Support Drafts</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Selected Work</div>
+            <h2>Recent client partnerships.</h2>
+          </div>
+          <p class="section-note">
+            A snapshot of practical storefront redesigns and back-office overhauls shipped over the last twelve months.
+          </p>
+        </div>
+        <div class="grid-3">
+          <article class="work-card">
+            <div class="work-visual v-sage">
+              <svg width="88" height="88" viewBox="0 0 88 88" fill="none" aria-hidden="true">
+                <rect x="10" y="16" width="44" height="56" rx="8" stroke="#3F5243" stroke-width="2"/>
+                <circle cx="58" cy="34" r="18" fill="#3F5243" fill-opacity="0.18" stroke="#3F5243" stroke-width="2"/>
+              </svg>
+              <span class="work-tag">Home Goods &middot; Shopify</span>
+            </div>
+            <div class="work-body">
+              <h3>Alder &amp; Loom Goods</h3>
+              <p>Rebuilt a 420-SKU ceramic and linen storefront, consolidated wholesale ordering, and automated weekly QuickBooks payout reconciliation.</p>
+              <div class="work-metric">+34% mobile conversion &middot; 8 hrs/wk saved</div>
+            </div>
+          </article>
+          <article class="work-card">
+            <div class="work-visual v-sand">
+              <svg width="88" height="88" viewBox="0 0 88 88" fill="none" aria-hidden="true">
+                <circle cx="44" cy="44" r="28" stroke="#8B6B4F" stroke-width="2"/>
+                <path d="M24 52c10-14 30-14 40 0" stroke="#8B6B4F" stroke-width="2"/>
+                <circle cx="44" cy="32" r="5" fill="#8B6B4F"/>
+              </svg>
+              <span class="work-tag">Specialty Coffee &middot; Ops</span>
+            </div>
+            <div class="work-body">
+              <h3>Glisan Roasters</h3>
+              <p>Redesigned subscription cadence and built an internal roast-schedule dashboard syncing Shopify recurring orders with cafe inventory.</p>
+              <div class="work-metric">22% drop in churn &middot; zero missed wholesale drops</div>
+            </div>
+          </article>
+          <article class="work-card">
+            <div class="work-visual v-slate">
+              <svg width="88" height="88" viewBox="0 0 88 88" fill="none" aria-hidden="true">
+                <rect x="14" y="20" width="60" height="48" rx="6" stroke="#1B1A17" stroke-width="2"/>
+                <line x1="26" y1="36" x2="62" y2="36" stroke="#1B1A17" stroke-width="2"/>
+                <line x1="26" y1="48" x2="50" y2="48" stroke="#1B1A17" stroke-width="2"/>
+              </svg>
+              <span class="work-tag">Stationery &middot; Brand + Web</span>
+            </div>
+            <div class="work-body">
+              <h3>Willamette Paper Co.</h3>
+              <p>Created a tactile editorial identity, seasonal lookbook templates, and a unified customer-inquiry inbox workflow for a 9-person bindery.</p>
+              <div class="work-metric">3.1x faster quote turnaround</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <div class="section-kicker">About Hazel Mews</div>
+          <h2 style="margin-bottom: 20px;">Small by design, senior on every project.</h2>
+          <p>
+            Founded in Portland's Pearl District, Hazel Mews works directly with founders, shopkeepers, and operations leads who care deeply about craft but don't have time to manage five separate agencies.
+          </p>
+          <p>
+            We combine clear design sensibilities with hands-on operations engineering — connecting everyday business tools like Shopify, QuickBooks, Gusto, and modern AI assistants into dependable workflows that scale calmly.
+          </p>
+        </div>
+        <aside class="stack-box" aria-label="Studio facts">
+          <h4>Studio Profile</h4>
+          <div class="stack-row"><span>Legal Entity</span><span>Hazel Mews Studio LLC</span></div>
+          <div class="stack-row"><span>Location</span><span>Pearl District, Portland, OR</span></div>
+          <div class="stack-row"><span>Core Focus</span><span>SMB Retail, Brand &amp; Ops</span></div>
+          <div class="stack-row"><span>Daily Tooling</span><span>Shopify, QuickBooks, Gusto, Notion</span></div>
+          <div class="stack-row"><span>Primary Contact</span><span>hello@hazelmews.com</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="contact" style="border-bottom: none;">
+      <div class="container contact-grid">
+        <div>
+          <div class="section-kicker">Contact</div>
+          <h2>Tell us what you are building.</h2>
+          <p style="color: var(--muted); margin-top: 14px; max-width: 420px;">
+            We take on two new studio engagements per quarter. Send a brief note about your store or operations goals and we will reply within one business day.
+          </p>
+          <div class="contact-meta">
+            <div class="meta-item">
+              <small>General &amp; New Projects</small>
+              <strong><a href="mailto:hello@hazelmews.com">hello@hazelmews.com</a></strong>
+            </div>
+            <div class="meta-item">
+              <small>Studio Address</small>
+              <strong>NW Glisan St, Pearl District, Portland, OR 97209</strong>
+            </div>
+            <div class="meta-item">
+              <small>Working Hours</small>
+              <strong>Monday – Friday, 9:00 AM – 5:30 PM PT</strong>
+            </div>
+          </div>
+        </div>
+        <form id="contact-form">
+          <div class="form-row">
+            <div>
+              <label for="name">Your Name</label>
+              <input id="name" name="name" type="text" placeholder="Jordan Lee" required />
+            </div>
+            <div>
+              <label for="email">Work Email</label>
+              <input id="email" name="email" type="email" placeholder="jordan@company.com" required />
+            </div>
+          </div>
+          <div>
+            <label for="topic">How can we help?</label>
+            <select id="topic" name="topic">
+              <option>Shopify Storefront &amp; Redesign</option>
+              <option>Brand Identity &amp; Collateral</option>
+              <option>SMB Operations &amp; Workflow Automation</option>
+              <option>Advisory / General Inquiry</option>
+            </select>
+          </div>
+          <div>
+            <label for="message">Project Details</label>
+            <textarea id="message" name="message" rows="4" placeholder="Share a bit about your business, timeline, and what you'd like to streamline..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-self: start;">Send Inquiry</button>
+          <div id="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Hazel Mews Studio LLC &middot; Portland, Oregon</div>
+      <div>
+        <a href="mailto:hello@hazelmews.com">hello@hazelmews.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('name').value.trim();
+      var status = document.getElementById('form-status');
+      status.textContent = 'Thank you, ' + (name || 'friend') + '. Your note has been received — we will follow up from hello@hazelmews.com within one business day.';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
