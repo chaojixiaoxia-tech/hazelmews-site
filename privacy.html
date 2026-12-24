@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Hazel Mews</title>
-  <meta name="description" content="Privacy Policy for Hazel Mews Studio LLC and the MewsLedger software platform." />
+  <meta name="description" content="How hazelmews.com handles browser-local reconciliation data, static hosting logs, and direct email inquiries." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,13 +19,13 @@
         <span class="brand-name serif">Hazel Mews</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="/product.html">Product &amp; Architecture</a>
-        <a href="/#pricing">Pricing</a>
+        <a href="/#workbench">Reconciler Tool</a>
+        <a href="/product.html">How It Works</a>
         <a href="/changelog.html">Changelog</a>
         <a href="/about.html">About</a>
       </nav>
       <div class="nav-cta">
-        <a href="/#contact" class="btn btn-primary btn-sm">Request Trial</a>
+        <a href="/#workbench" class="btn btn-primary btn-sm">Open Free Tool</a>
       </div>
     </div>
   </header>
@@ -33,35 +33,29 @@
   <main>
     <section class="page-hero">
       <div class="container">
-        <div class="kicker">Legal &middot; Updated December 1, 2026</div>
+        <div class="kicker">Privacy &middot; Effective December 24, 2026</div>
         <h1>Privacy Policy</h1>
-        <p>How Hazel Mews Studio LLC collects, safeguards, and limits the use of merchant and account data across hazelmews.com and MewsLedger.</p>
+        <p>Plain-language disclosure of how data is handled when you visit hazelmews.com or use the browser-local MewsLedger tool.</p>
       </div>
     </section>
 
     <section style="border-bottom: none;">
       <div class="container prose">
-        <h2>1. Who We Are</h2>
-        <p>Hazel Mews Studio LLC ("Hazel Mews", "we", "us") builds commerce reconciliation and operations software for independent retail businesses. We are headquartered in Portland, Oregon, United States. Privacy inquiries may be directed to <a href="mailto:hello@hazelmews.com" style="text-decoration: underline;">hello@hazelmews.com</a>.</p>
+        <h2>1. Local-Only Tool Processing</h2>
+        <p>The MewsLedger payout reconciler on <span class="mono">hazelmews.com</span> runs entirely inside your browser using client-side JavaScript. Any transaction CSV files you upload, paste, edit, or export are processed strictly in local browser memory and are never transmitted to Hazel Mews servers. Closing or refreshing the browser tab clears your session data.</p>
 
-        <h2>2. Information We Collect</h2>
+        <h2>2. Static Hosting &amp; Third-Party Assets</h2>
         <ul>
-          <li><strong>Account &amp; Contact Data:</strong> Name, work email address, company name, and billing contacts submitted when requesting a trial or onboarding workspace.</li>
-          <li><strong>Connected Store &amp; Accounting Data:</strong> When explicitly authorized via OAuth by a merchant administrator, MewsLedger reads order totals, payout batches, fee line items, SKU identifiers, and chart-of-accounts mappings from Shopify and QuickBooks Online. We never store customer credit card PANs or CVVs.</li>
-          <li><strong>Operational Telemetry:</strong> Audit logs of reconciliation runs, schema validation errors, and sync timestamps strictly required to debug ledger discrepancies and ensure deterministic replay.</li>
+          <li><strong>GitHub Pages Hosting:</strong> This site is hosted on GitHub Pages. As documented by GitHub, GitHub may log visitor IP addresses and standard HTTP request metadata for security and abuse-prevention purposes.</li>
+          <li><strong>Typography (Google Fonts):</strong> Pages load web fonts from Google Fonts (<span class="mono">fonts.googleapis.com</span> / <span class="mono">fonts.gstatic.com</span>), which receives standard browser request headers when fetching font files.</li>
+          <li><strong>No Advertising Trackers:</strong> We do not embed third-party ad pixels or sell visitor data.</li>
         </ul>
 
-        <h2>3. How We Use Information</h2>
-        <p>We process merchant data solely to provide, maintain, and support MewsLedger — including generating double-entry reconciliation drafts, detecting payout variance, and exporting audit packages. We do not sell merchant data, build third-party advertising profiles, or train foundation models on proprietary customer ledgers without explicit opt-in written consent.</p>
+        <h2>3. Direct Email Correspondence</h2>
+        <p>If you choose to email <a href="mailto:xiao@hazelmews.com" style="text-decoration: underline;">xiao@hazelmews.com</a> with feedback or questions, your message is hosted via Zoho Mail and used solely to respond to your inquiry. Please remove customer names, card details, and personally identifiable information before sharing sample CSV layouts by email. You may request deletion of any email thread at any time by writing to the same address.</p>
 
-        <h2>4. Data Retention &amp; Deletion</h2>
-        <p>Reconciliation audit snapshots are retained for the duration of an active subscription to support fiscal year-end accounting reviews. Upon workspace cancellation or written request to <a href="mailto:hello@hazelmews.com" style="text-decoration: underline;">hello@hazelmews.com</a>, connected OAuth tokens are revoked immediately and stored ledger records are purged within 30 calendar days.</p>
-
-        <h2>5. Security Controls</h2>
-        <p>All API connections to Shopify, QuickBooks Online, and Gusto use TLS 1.3 in transit and AES-256 encryption at rest. OAuth credentials are stored using scoped read/write permissions limited to accounting and inventory endpoints.</p>
-
-        <h2>6. Contact</h2>
-        <p>Hazel Mews Studio LLC<br />NW Glisan St, Pearl District, Portland, OR 97209<br />Email: <a href="mailto:hello@hazelmews.com" style="text-decoration: underline;">hello@hazelmews.com</a></p>
+        <h2>4. Contact</h2>
+        <p>Hazel Mews &middot; Founder contact: <a href="mailto:xiao@hazelmews.com" style="text-decoration: underline;">xiao@hazelmews.com</a></p>
       </div>
     </section>
   </main>
@@ -69,12 +63,12 @@
   <footer>
     <div class="container">
       <div class="footer-bottom" style="padding-top: 0;">
-        <div>&copy; 2026 Hazel Mews Studio LLC &middot; Portland, Oregon</div>
-        <div style="display: flex; gap: 18px;">
-          <a href="/">Home</a>
-          <a href="/product.html">Product</a>
+        <div>&copy; 2026 Hazel Mews</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+          <a href="/">Tool</a>
+          <a href="/product.html">How It Works</a>
           <a href="/terms.html">Terms</a>
-          <a href="mailto:hello@hazelmews.com">hello@hazelmews.com</a>
+          <a href="mailto:xiao@hazelmews.com">xiao@hazelmews.com</a>
         </div>
       </div>
     </div>

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hazel Mews — MewsLedger Commerce Reconciliation &amp; Retail Ops Software</title>
-  <meta name="description" content="Hazel Mews builds MewsLedger — deterministic Shopify-to-QuickBooks payout reconciliation, inventory sync, and legacy ERP catalog migration software for independent retail teams." />
-  <meta property="og:title" content="Hazel Mews — Deterministic Commerce Reconciliation Software" />
-  <meta property="og:description" content="MewsLedger reconciles Shopify payouts, partial refunds, FX fees, and QuickBooks Online journals to the exact cent with formal invariant checks." />
+  <title>Hazel Mews — MewsLedger Browser-Local Shopify Payout Reconciler</title>
+  <meta name="description" content="MewsLedger is a free, browser-local payout reconciliation tool by Hazel Mews. Check Shopify Payments USD payouts against actual bank deposits in exact integer cents before posting to QuickBooks." />
+  <meta property="og:title" content="Hazel Mews — MewsLedger Payout Reconciler" />
+  <meta property="og:description" content="Free browser-local Shopify USD payout checker. Spot single-cent variances, duplicate transaction IDs, and export bookkeeper review CSVs with zero server upload." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://hazelmews.com/" />
   <meta property="og:image" content="https://hazelmews.com/assets/og-image.jpg" />
@@ -23,34 +23,25 @@
     "@graph": [
       {
         "@type": "Organization",
-        "name": "Hazel Mews Studio LLC",
-        "alternateName": "Hazel Mews",
+        "name": "Hazel Mews",
         "url": "https://hazelmews.com",
         "logo": "https://hazelmews.com/favicon.svg",
-        "email": "hello@hazelmews.com",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "NW Glisan St, Pearl District",
-          "addressLocality": "Portland",
-          "addressRegion": "OR",
-          "postalCode": "97209",
-          "addressCountry": "US"
-        }
+        "email": "xiao@hazelmews.com"
       },
       {
-        "@type": "SoftwareApplication",
+        "@type": "WebApplication",
         "name": "MewsLedger",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web, CLI",
+        "url": "https://hazelmews.com/#workbench",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web Browser",
         "offers": {
-          "@type": "AggregateOffer",
-          "priceCurrency": "USD",
-          "lowPrice": "49",
-          "highPrice": "349"
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
         },
         "publisher": {
           "@type": "Organization",
-          "name": "Hazel Mews Studio LLC"
+          "name": "Hazel Mews"
         }
       }
     ]
@@ -65,14 +56,13 @@
         <span class="brand-name serif">Hazel Mews</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="/product.html">Product &amp; Architecture</a>
-        <a href="#workbench">Live Demo</a>
-        <a href="#pricing">Pricing</a>
+        <a href="#workbench" class="active">Reconciler Tool</a>
+        <a href="/product.html">How It Works</a>
         <a href="/changelog.html">Changelog</a>
         <a href="/about.html">About</a>
       </nav>
       <div class="nav-cta">
-        <a href="#contact" class="btn btn-primary btn-sm">Request 14-Day Trial</a>
+        <a href="#contact" class="btn btn-primary btn-sm">Contact Founder</a>
       </div>
     </div>
   </header>
@@ -82,48 +72,29 @@
       <div class="container">
         <div class="hero-grid">
           <div>
-            <div class="eyebrow">MewsLedger v1.4 &middot; Portland, Oregon</div>
-            <h1>Deterministic ledger software for <em>independent retail.</em></h1>
+            <div class="eyebrow">MewsLedger &middot; Free Browser-Local Utility</div>
+            <h1>Check why your Shopify payout <em>missed the bank deposit.</em></h1>
             <p class="hero-sub">
-              MewsLedger reconciles Shopify payouts, partial refunds, wholesale invoices, and QuickBooks Online journals down to exact integer micro-units — so small teams close the books in minutes instead of untangling broken spreadsheets.
+              Paste or upload a Shopify Payments USD CSV, enter the actual amount deposited to your bank, and verify every cent in exact integer arithmetic — entirely inside your browser with zero server uploads.
             </p>
             <div class="hero-actions">
-              <a href="#contact" class="btn btn-primary">Start a 14-Day Free Trial</a>
-              <a href="#workbench" class="btn btn-ghost">Try Interactive Verifier</a>
+              <a href="#workbench" class="btn btn-primary">Open Payout Reconciler</a>
+              <a href="/product.html" class="btn btn-ghost">Read Technical Rules</a>
             </div>
             <div class="hero-proof">
-              <span>Shopify &amp; QuickBooks Online native</span>
-              <span>Gusto payroll class sync</span>
-              <span>Zero floating-point drift</span>
+              <span>100% local browser math</span>
+              <span>Catches $0.01 drift &amp; duplicate IDs</span>
+              <span>Free CSV &amp; discrepancy exports</span>
             </div>
           </div>
 
           <figure class="hero-photo-frame">
-            <img src="/assets/hero-studio.jpg" alt="Independent retail studio desk with stoneware ceramics, folded linen, and a laptop running MewsLedger payout reconciliation" width="1440" height="900" />
+            <img src="/assets/hero-studio.jpg" alt="Editorial illustration of an independent home-goods retail back-office desk with ceramics, linen samples, and a laptop" width="1440" height="900" />
             <figcaption class="hero-photo-caption">
-              <span>Built in Portland's Pearl District for teams of 2–50</span>
-              <span class="mono">v1.4.2 &middot; QBO + Shopify</span>
+              <span>Built for independent retail ops &amp; bookkeepers</span>
+              <span class="mono">Local-Only &middot; USD CSV</span>
             </figcaption>
           </figure>
-        </div>
-
-        <div class="stats-bar">
-          <div>
-            <div class="stat-num">100%</div>
-            <div class="stat-label">Double-entry zero-sum invariant checked before every post</div>
-          </div>
-          <div>
-            <div class="stat-num">11 hrs</div>
-            <div class="stat-label">Average weekly bookkeeping time recovered per store</div>
-          </div>
-          <div>
-            <div class="stat-num">0.00&cent;</div>
-            <div class="stat-label">Rounding variance across CAD/USD FX &amp; split refunds</div>
-          </div>
-          <div>
-            <div class="stat-num">24+</div>
-            <div class="stat-label">Independent Pacific Northwest &amp; North American retailers</div>
-          </div>
         </div>
       </div>
     </section>
@@ -132,24 +103,64 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="kicker">Interactive Product Preview</div>
-            <h2>Inspect a live reconciliation batch.</h2>
+            <div class="kicker">Live Browser Tool</div>
+            <h2>MewsLedger Payout Reconciler</h2>
           </div>
           <p class="section-note">
-            Switch between sample merchant payout windows or inject a common FX/refund mismatch to see how MewsLedger blocks silent drift before posting to QuickBooks Online.
+            Edit any cell below, change the Actual Bank Deposit by even <span class="mono">$0.01</span>, or paste your own USD CSV. Balanced bookkeeper export stays locked until variance equals exact zero and all data checks pass.
           </p>
         </div>
 
-        <div class="workbench" role="region" aria-label="MewsLedger Interactive Reconciliation Workbench">
+        <div class="workbench" role="region" aria-label="MewsLedger Live Payout Reconciler">
           <div class="wb-top">
             <div class="wb-title">
               <span class="wb-dot" id="wb-dot"></span>
-              <span class="mono" id="wb-batch-label">MewsLedger // Batch SH-2026-1221</span>
+              <span class="mono" id="wb-status-title">Checking...</span>
             </div>
-            <div class="wb-tabs" role="tablist" aria-label="Sample merchant batches">
-              <button type="button" class="wb-tab active" data-batch="alder" role="tab" aria-selected="true">Alder &amp; Loom (48 orders)</button>
-              <button type="button" class="wb-tab" data-batch="glisan" role="tab" aria-selected="false">Glisan Roasters (B2B + Sub)</button>
-              <button type="button" class="wb-tab" data-batch="willamette" role="tab" aria-selected="false">Willamette Paper (POS + Web)</button>
+            <div class="wb-tabs" role="group" aria-label="Load synthetic sample datasets">
+              <button type="button" class="wb-tab active" data-sample="balanced">Sample 1: Balanced Payout</button>
+              <button type="button" class="wb-tab" data-sample="variance">Sample 2: Bank Variance (-$14.62)</button>
+              <button type="button" class="wb-tab" data-sample="hygiene">Sample 3: Duplicate ID &amp; Non-USD</button>
+            </div>
+          </div>
+
+          <div class="wb-toolbar">
+            <div class="bank-input-group">
+              <label for="bank-deposit" style="margin: 0; font-weight: 600;">Actual Bank Deposit (USD):</label>
+              <input id="bank-deposit" class="mono" type="text" inputmode="decimal" value="1822.42" aria-label="Actual Bank Deposit in USD" />
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-add-row">+ Add Row</button>
+              <label class="btn btn-ghost btn-sm" style="margin: 0;">
+                Upload CSV
+                <input id="csv-file" type="file" accept=".csv,text/csv" style="display: none;" />
+              </label>
+            </div>
+            <div class="wb-exports">
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-export-detail">Download Detail CSV</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-export-report">Download Discrepancy Report</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-export-journal">Download Bookkeeper Review CSV</button>
+            </div>
+          </div>
+
+          <div class="wb-summary-strip" aria-live="polite">
+            <div class="sum-box">
+              <div class="sum-label">Gross Captures</div>
+              <div class="sum-val mono" id="sum-gross">$0.00</div>
+            </div>
+            <div class="sum-box">
+              <div class="sum-label">Refunds &amp; Adj.</div>
+              <div class="sum-val mono" id="sum-refunds">$0.00</div>
+            </div>
+            <div class="sum-box">
+              <div class="sum-label">Processing Fees</div>
+              <div class="sum-val mono" id="sum-fees">$0.00</div>
+            </div>
+            <div class="sum-box">
+              <div class="sum-label">Expected Net Payout</div>
+              <div class="sum-val mono" id="sum-expected">$0.00</div>
+            </div>
+            <div class="sum-box">
+              <div class="sum-label">Bank Variance</div>
+              <div class="sum-val mono" id="sum-variance">$0.00</div>
             </div>
           </div>
 
@@ -158,11 +169,14 @@
               <table class="wb-table">
                 <thead>
                   <tr>
-                    <th>QBO Account</th>
-                    <th>Source Signal</th>
-                    <th>Debit</th>
-                    <th>Credit</th>
-                    <th>Status</th>
+                    <th>Line</th>
+                    <th>Tx ID</th>
+                    <th>Type</th>
+                    <th>Curr</th>
+                    <th>Gross ($)</th>
+                    <th>Fee ($)</th>
+                    <th>Net ($)</th>
+                    <th>Check</th>
                   </tr>
                 </thead>
                 <tbody id="wb-rows"></tbody>
@@ -171,255 +185,133 @@
 
             <div class="wb-side">
               <div>
-                <div class="kicker" style="margin-bottom: 8px;">Invariant Verification Log</div>
+                <div class="kicker" style="margin-bottom: 8px;">Live Verification Audit</div>
                 <div class="wb-log mono" id="wb-log"></div>
               </div>
-              <div class="wb-controls">
-                <button type="button" class="btn btn-ghost btn-sm" id="btn-drift">Simulate FX / Refund Drift</button>
-                <button type="button" class="btn btn-primary btn-sm" id="btn-match">Run Deterministic Match</button>
+              <div style="font-size: 12px; color: var(--muted);">
+                Data stays strictly in local browser memory. Zero network requests are sent during parsing, reconciliation, or export.
               </div>
             </div>
           </div>
+
+          <div class="wb-csv-box">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+              <label for="csv-paste" style="margin: 0; font-size: 13px; font-weight: 600;">Paste CSV (headers: <span class="mono">id,type,currency,gross,fee,note</span>)</label>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-parse-csv">Parse Pasted CSV</button>
+            </div>
+            <textarea id="csv-paste" class="mono" rows="4" spellcheck="false" aria-label="Paste CSV transactions"></textarea>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="platform">
+    <section id="scenarios">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="kicker">Platform Capabilities</div>
-            <h2>Engineered for retail finance, not fragile webhooks.</h2>
+            <div class="kicker">Synthetic Workflow Scenarios</div>
+            <h2>Built for everyday retail payout edge cases.</h2>
           </div>
           <p class="section-note">
-            Read the full technical specification on our <a href="/product.html" style="text-decoration: underline; color: var(--ink);">Product &amp; Architecture page</a>.
+            Editorial scenes illustrating common independent retail back-office workflows — not client endorsements.
           </p>
         </div>
-
-        <div class="grid-3">
-          <article class="card">
-            <div>
-              <div class="card-idx">01 / PAYOUT RECONCILIATION</div>
-              <h3 style="margin: 10px 0 12px;">Shopify &harr; QuickBooks Clearing</h3>
-              <p>Breaks every lump-sum bank deposit into gross sales, shipping collected, sales tax payable, partial refunds, gateway fees, and FX spread using 64-bit integer micro-units.</p>
-            </div>
-            <div class="pill-list">
-              <span class="pill">Shopify Payments</span>
-              <span class="pill">Shop Pay Installments</span>
-              <span class="pill">QBO Draft Journals</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <div>
-              <div class="card-idx">02 / MIGRATION COMPILER</div>
-              <h3 style="margin: 10px 0 12px;">Legacy POS &amp; ERP Migration</h3>
-              <p>Use <span class="mono">mews-migrate</span> to compile messy Lightspeed, Square, or QuickBooks Desktop IIF exports into deduplicated Shopify SKUs and verified COGS cost layers.</p>
-            </div>
-            <div class="pill-list">
-              <span class="pill">AST Schema Passes</span>
-              <span class="pill">Dry-Run Proofs</span>
-              <span class="pill">Rollback Snapshots</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <div>
-              <div class="card-idx">03 / AUDIT &amp; OPS HYGIENE</div>
-              <h3 style="margin: 10px 0 12px;">AI Discrepancy Triage &amp; Gusto Sync</h3>
-              <p>Read-only AI triage explains unexpected gateway holdbacks in plain English while strict code gates protect posted ledgers. Allocate Gusto store payroll cleanly by location class.</p>
-            </div>
-            <div class="pill-list">
-              <span class="pill">CPA Audit Bundles</span>
-              <span class="pill">Gusto Class Sync</span>
-              <span class="pill">Cycle-Count Guards</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="customers">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="kicker">Customer Deployments</div>
-            <h2>Trusted by neighborhood shops with real SKUs.</h2>
-          </div>
-          <p class="section-note">
-            From ceramics showrooms to specialty roasteries and independent binderies running hybrid retail, wholesale, and online storefronts.
-          </p>
-        </div>
-
-        <article class="card" style="margin-bottom: 24px;">
-          <div class="grid-2" style="align-items: center; gap: 32px;">
-            <div>
-              <div class="story-tag">Featured Case Study &middot; Home Goods &middot; 420 SKUs</div>
-              <h3 style="margin: 8px 0 12px; font-size: 28px;">Alder &amp; Loom Goods</h3>
-              <p>Migrated four years of legacy POS inventory and consolidated Shopify retail + wholesale orders onto MewsLedger. Automated weekly QuickBooks Online payout clearing eliminated Friday-night manual CSV matching completely.</p>
-              <div class="story-metric" style="border-top: none; padding-top: 12px;">8 hrs/week bookkeeping recovered &middot; 0 unmatched payouts across Q1–Q4 2026</div>
-            </div>
-            <div class="spec-box mono" style="font-size: 12.5px;">
-<span class="dim"># Alder &amp; Loom — 2026 Fiscal Reconciliation Summary</span>
-Payout Batches Verified : <span class="ok">156 / 156</span>
-Split Tender Edge Cases : <span class="ok">41 resolved deterministically</span>
-Legacy SKUs Normalized  : <span class="ok">420 active, 18 archived</span>
-Audit Package Hash      : <span class="kw">sha256:4a91...c80e</span>
-            </div>
-          </div>
-        </article>
 
         <div class="grid-2">
           <article class="story-card">
             <div class="story-photo">
-              <img src="/assets/customer-roasters.jpg" alt="Glisan Roasters specialty coffee packaging room with kraft bags on walnut shelves" width="960" height="720" loading="lazy" />
+              <img src="/assets/customer-roasters.jpg" alt="Editorial scene of specialty coffee roastery packing bags on wooden shelves" width="960" height="720" loading="lazy" />
             </div>
             <div class="story-body">
-              <div class="story-tag">Specialty Coffee &middot; Subscriptions + Wholesale</div>
-              <h3>Glisan Roasters</h3>
-              <p>Connected Shopify recurring roast subscriptions and wholesale Net-30 ACH invoices directly to QuickBooks Online Accounts Receivable with automatic cafe-vs-roastery payroll class allocation via Gusto.</p>
-              <div class="story-metric">100% ACH invoice parity &middot; 22% faster monthly close</div>
+              <div class="story-tag">Sample Scenario &middot; Recurring Orders &amp; Partial Refunds</div>
+              <h3>Catching split-window refunds before month-end close</h3>
+              <p>When a Friday shipment is partially refunded on Monday, Shopify nets the refund against the next bank deposit. MewsLedger isolates negative lines and flags exact cent gaps before your bookkeeper enters a QuickBooks clearing journal.</p>
             </div>
           </article>
 
           <article class="story-card">
             <div class="story-photo">
-              <img src="/assets/customer-paper.jpg" alt="Willamette Paper Co. bookbinding bench with linen-bound notebooks, brass ruler, and shipping cartons" width="960" height="720" loading="lazy" />
+              <img src="/assets/customer-paper.jpg" alt="Editorial scene of bookbinding workbench with notebooks, brass ruler, and shipping boxes" width="960" height="720" loading="lazy" />
             </div>
             <div class="story-body">
-              <div class="story-tag">Fine Stationery &middot; Custom Bindery + Retail</div>
-              <h3>Willamette Paper Co.</h3>
-              <p>Used <span class="mono">mews-migrate</span> to unify 1,100 paper-weight and binding variants from QuickBooks Desktop into Shopify, then automated daily deposit clearing and custom-order deposit liabilities.</p>
-              <div class="story-metric">3.1x faster quote-to-ledger turnaround &middot; zero stock oversells</div>
+              <div class="story-tag">Sample Scenario &middot; Shipping Adjustments &amp; Duplicate Exports</div>
+              <h3>Blocking duplicate rows and out-of-scope currencies</h3>
+              <p>Manual CSV exports frequently overlap date boundaries or include non-USD orders. MewsLedger catches duplicate transaction IDs and flags non-USD lines immediately instead of letting them silently corrupt a USD clearing summary.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="pricing">
+    <section id="roadmap">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="kicker">Simple SaaS Pricing</div>
-            <h2>Predictable plans, 14-day free trial.</h2>
+            <div class="kicker">Status &amp; Roadmap</div>
+            <h2>Free today, honest about what comes next.</h2>
           </div>
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <button type="button" class="wb-tab active" id="bill-monthly">Monthly</button>
-            <button type="button" class="wb-tab" id="bill-annual">Annual (Save 20%)</button>
-          </div>
+          <p class="section-note">
+            No fake subscription paywalls or unbuilt enterprise tiers. Use the core browser tool free with no account required.
+          </p>
         </div>
 
-        <div class="grid-3">
-          <article class="card pricing-card">
+        <div class="grid-2">
+          <article class="card">
             <div>
-              <div class="card-idx">STARTER</div>
-              <div class="price-num" data-monthly="49" data-annual="39">$49<span> / mo</span></div>
-              <p>For single-storefront independent shops reconciling daily Shopify payouts into QuickBooks Online.</p>
+              <div class="card-idx">AVAILABLE NOW &middot; $0</div>
+              <h3 style="margin: 8px 0 10px;">MewsLedger Browser Reconciler</h3>
+              <p>Run single-batch USD payout reconciliation directly in your browser with exact integer-cent math.</p>
               <ul class="feature-list">
-                <li>Up to 1,000 orders / month</li>
-                <li>1 Shopify store + 1 QBO company</li>
-                <li>Deterministic payout &amp; fee clearing</li>
-                <li>Downloadable CPA audit snapshots</li>
+                <li>Upload or paste Shopify Payments USD CSV files</li>
+                <li>Live inline editing with $0.01 variance blocking</li>
+                <li>Duplicate ID &amp; currency scope validation</li>
+                <li>Web Crypto SHA-256 batch digest &amp; 3 local exports</li>
               </ul>
             </div>
-            <a href="#contact" class="btn btn-ghost" style="width: 100%;">Start 14-Day Trial</a>
+            <a href="#workbench" class="btn btn-primary" style="justify-self: start;">Use Free Tool Above</a>
           </article>
 
-          <article class="card pricing-card featured">
+          <article class="card">
             <div>
-              <div class="card-idx" style="color: var(--accent);">GROWTH &middot; MOST POPULAR</div>
-              <div class="price-num" data-monthly="149" data-annual="119">$149<span> / mo</span></div>
-              <p>For growing retail + wholesale brands needing multi-currency FX splitting, B2B invoices, and AI triage.</p>
+              <div class="card-idx">IN RESEARCH &middot; PLANNED</div>
+              <h3 style="margin: 8px 0 10px;">Multi-Batch Workspace &amp; ERP Migration</h3>
+              <p>Planned paid workflows for stores graduating beyond single-file manual checks:</p>
               <ul class="feature-list">
-                <li>Up to 10,000 orders / month</li>
-                <li>Shopify B2B, POS &amp; Gusto payroll classes</li>
-                <li>Read-only AI variance root-cause triage</li>
-                <li><span class="mono">mews-migrate</span> ERP compiler CLI access</li>
+                <li>Saved QuickBooks chart-of-accounts mapping templates</li>
+                <li>Multi-currency FX fee breakdown (CAD / GBP / EUR)</li>
+                <li>Legacy POS/ERP export migration parity checker</li>
+                <li>Sandbox-verified QuickBooks Online journal formatting</li>
               </ul>
             </div>
-            <a href="#contact" class="btn btn-primary" style="width: 100%;">Start 14-Day Trial</a>
-          </article>
-
-          <article class="card pricing-card">
-            <div>
-              <div class="card-idx">MULTI-LOCATION</div>
-              <div class="price-num" data-monthly="349" data-annual="279">$349<span> / mo</span></div>
-              <p>For multi-store retail groups and studio collectives managing multiple warehouses and legal entities.</p>
-              <ul class="feature-list">
-                <li>Unlimited orders &amp; up to 5 stores</li>
-                <li>Multi-warehouse COGS lot verification</li>
-                <li>Dedicated onboarding engineer in PDX</li>
-                <li>Custom ERP schema migration proofs</li>
-              </ul>
-            </div>
-            <a href="#contact" class="btn btn-ghost" style="width: 100%;">Talk to Engineering</a>
+            <a href="/product.html" class="btn btn-ghost" style="justify-self: start;">Read Technical Spec</a>
           </article>
         </div>
       </div>
     </section>
 
     <section id="contact" style="border-bottom: none;">
-      <div class="container contact-grid">
-        <div>
-          <div class="kicker">Start Your Workspace</div>
-          <h2>Try MewsLedger on a real payout window.</h2>
-          <p style="color: var(--muted); margin-top: 14px; max-width: 430px;">
-            Request a 14-day sandboxed trial or send a sample anonymized export for a free dry-run reconciliation check. An engineer in Portland replies within one business day.
-          </p>
-          <div class="contact-meta">
-            <div class="meta-item">
-              <small>Sales &amp; Trial Onboarding</small>
-              <strong><a href="mailto:hello@hazelmews.com">hello@hazelmews.com</a></strong>
-            </div>
-            <div class="meta-item">
-              <small>Engineering &amp; Research</small>
-              <strong><a href="mailto:xiao@hazelmews.com">xiao@hazelmews.com</a></strong>
-            </div>
-            <div class="meta-item">
-              <small>Headquarters</small>
-              <strong>Hazel Mews Studio LLC &middot; NW Glisan St, Portland, OR 97209</strong>
+      <div class="container">
+        <div class="grid-2" style="align-items: start; gap: 40px;">
+          <div>
+            <div class="kicker">Direct Contact</div>
+            <h2>Send feedback or an anonymized edge-case CSV.</h2>
+            <p style="color: var(--muted); margin-top: 14px; max-width: 460px;">
+              MewsLedger is built directly by its founder. If you hit a payout export format that doesn't parse cleanly or want to share what would make monthly retail close easier, email directly — no fake web forms.
+            </p>
+          </div>
+          <div class="card">
+            <div>
+              <div class="card-idx">FOUNDER EMAIL</div>
+              <div class="mono" style="font-size: 20px; font-weight: 600; margin: 10px 0 14px;" id="founder-email">xiao@hazelmews.com</div>
+              <p style="margin-bottom: 18px;">Please strip customer names, addresses, and payment numbers before emailing sample CSV files.</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <a class="btn btn-primary btn-sm" href="mailto:xiao@hazelmews.com?subject=MewsLedger%20Feedback%20%2F%20CSV%20Format">Email xiao@hazelmews.com</a>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-copy-email">Copy Email</button>
+              </div>
+              <div id="copy-status" style="font-size: 13px; color: var(--accent); margin-top: 10px; min-height: 18px;" aria-live="polite"></div>
             </div>
           </div>
         </div>
-
-        <form id="contact-form">
-          <div class="form-row">
-            <div>
-              <label for="name">Your Name</label>
-              <input id="name" name="name" type="text" placeholder="Jordan Lee" required />
-            </div>
-            <div>
-              <label for="email">Work Email</label>
-              <input id="email" name="email" type="email" placeholder="jordan@yourstore.com" required />
-            </div>
-          </div>
-          <div class="form-row">
-            <div>
-              <label for="stack">Primary Stack</label>
-              <select id="stack" name="stack">
-                <option>Shopify + QuickBooks Online</option>
-                <option>Shopify POS + Gusto + QBO</option>
-                <option>Legacy ERP / Lightspeed Migration</option>
-                <option>Research / Technical Partnership</option>
-              </select>
-            </div>
-            <div>
-              <label for="volume">Monthly Orders</label>
-              <select id="volume" name="volume">
-                <option>Under 1,000 / mo (Starter)</option>
-                <option>1,000 – 10,000 / mo (Growth)</option>
-                <option>10,000+ / mo (Multi-Location)</option>
-              </select>
-            </div>
-          </div>
-          <div>
-            <label for="message">What would you like to reconcile or migrate?</label>
-            <textarea id="message" name="message" rows="4" placeholder="Share a bit about your storefront, accounting setup, or migration timeline..." required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary" style="justify-self: start;">Request Workspace Access</button>
-          <div id="form-status" role="status" aria-live="polite"></div>
-        </form>
       </div>
     </section>
   </main>
@@ -428,159 +320,506 @@ Audit Package Hash      : <span class="kw">sha256:4a91...c80e</span>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <a href="/" class="brand" style="margin-bottom: 12px;">
+          <a href="/" class="brand" style="margin-bottom: 10px;">
             <span class="brand-mark">HM</span>
             <span class="brand-name serif">Hazel Mews</span>
           </a>
-          <p style="max-width: 280px;">Deterministic commerce reconciliation and operations software built in Portland's Pearl District for independent retail teams.</p>
+          <p style="max-width: 280px;">Independent retail operations software. Browser-local Shopify USD payout reconciliation and early-stage ERP migration research.</p>
         </div>
         <div class="footer-col">
           <h4>Product</h4>
           <ul>
-            <li><a href="/product.html">MewsLedger Architecture</a></li>
-            <li><a href="#workbench">Interactive Verifier</a></li>
-            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#workbench">Payout Reconciler</a></li>
+            <li><a href="/product.html">How It Works</a></li>
             <li><a href="/changelog.html">Changelog</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Company</h4>
+          <h4>Studio</h4>
           <ul>
             <li><a href="/about.html">About Hazel Mews</a></li>
-            <li><a href="#customers">Customer Deployments</a></li>
-            <li><a href="#contact">Request Trial</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
+            <li><a href="#contact">Contact Founder</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Legal &amp; Contact</h4>
+          <h4>Legal &amp; Email</h4>
           <ul>
             <li><a href="/privacy.html">Privacy Policy</a></li>
-            <li><a href="/terms.html">Terms of Service</a></li>
-            <li><a href="mailto:hello@hazelmews.com">hello@hazelmews.com</a></li>
+            <li><a href="/terms.html">Terms of Use</a></li>
+            <li><a href="mailto:xiao@hazelmews.com">xiao@hazelmews.com</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <div>&copy; 2026 Hazel Mews Studio LLC &middot; NW Glisan St, Portland, OR 97209</div>
-        <div class="mono" style="font-size: 12px;">MewsLedger v1.4.2 &middot; All systems operational</div>
+        <div>&copy; 2026 Hazel Mews &middot; Built by Xiao Chen</div>
+        <div class="mono" style="font-size: 12px;">Client-side processing &middot; Initial Public Release Dec 2026</div>
       </div>
     </div>
   </footer>
 
   <script>
     (function () {
-      var batches = {
-        alder: {
-          label: "MewsLedger // Batch SH-2026-1221 (Alder & Loom)",
-          rows: [
-            ["1040 · Shopify Clearing", "Net Bank Deposit", "$17,642.85", "—", "Matched"],
-            ["6120 · Merchant Processing Fees", "Shopify Payments (2.6% + 30¢)", "$511.25", "—", "Matched"],
-            ["4090 · Returns & Allowances", "3 Partial Ceramic Refunds", "$275.00", "—", "Matched"],
-            ["4010 · Retail Product Sales", "48 Captured Orders (Gross)", "—", "$17,290.00", "Matched"],
-            ["2150 · Sales Tax & Shipping", "OR/WA Tax + Carrier Labels", "—", "$1,139.10", "Matched"]
-          ],
-          driftRow: ["6125 · FX Conversion Spread", "Unmapped CAD Refund Delta", "$14.62", "—", "Blocked"],
-          cleanLog: "[verify] int64 micro-unit sum: 18,429,100,000 == 18,429,100,000\n[guard]  refund_ceiling: PASS (3/3 bounded)\n[guard]  fx_spread: PASS (0.00¢ drift)\n[hash]   sha256:8d3a91c4...f19c\nSTATUS:  READY TO POST -> QBO Draft #JE-1221-A",
-          driftLog: "[BLOCKED] Double-entry invariant violated!\nvariance: -$14.62 (-14,620,000 micro-units)\n[triage]  Order #AL-4912 settled in CAD; gateway fee clawback unmapped to QBO 6125.\nACTION:   Posting halted. Click 'Run Deterministic Match' to split FX spread."
+      var SAMPLES = {
+        balanced: {
+          bankDeposit: "1822.42",
+          csv: [
+            "id,type,currency,gross,fee,note",
+            "TX-1001,charge,USD,640.00,18.86,Sample order #1001 (2.9% + $0.30)",
+            "TX-1002,charge,USD,820.00,24.08,Sample order #1002 (2.9% + $0.30)",
+            "TX-1003,charge,USD,510.00,15.09,Sample order #1003 (2.9% + $0.30)",
+            "TX-1004,refund,USD,-75.00,0.00,Partial item refund on #1001",
+            "TX-1005,adjustment,USD,-14.55,0.00,Shipping label adjustment"
+          ].join("\n")
         },
-        glisan: {
-          label: "MewsLedger // Batch SH-2026-1219 (Glisan Roasters)",
-          rows: [
-            ["1040 · Shopify + ACH Clearing", "Sub Payout + 4 B2B ACH", "$11,940.40", "—", "Matched"],
-            ["6120 · Payment & ACH Fees", "Stripe + Shopify Recurring", "$294.60", "—", "Matched"],
-            ["4020 · Subscription Revenue", "218 Weekly Roast Boxes", "—", "$8,415.00", "Matched"],
-            ["1200 · Wholesale A/R Clearing", "Net-30 Cafe Invoices Paid", "—", "$3,820.00", "Matched"]
-          ],
-          driftRow: ["1200 · Wholesale A/R Clearing", "Short-paid Invoice #GR-884", "$42.00", "—", "Blocked"],
-          cleanLog: "[verify] int64 micro-unit sum: 12,235,000,000 == 12,235,000,000\n[guard]  b2b_ach_parity: PASS (4/4 invoices closed)\n[guard]  gusto_class: Roastery-01 isolated\n[hash]   sha256:3c7e04b1...a204\nSTATUS:  READY TO POST -> QBO Draft #JE-1219-B",
-          driftLog: "[BLOCKED] Wholesale A/R short-payment detected!\nvariance: -$42.00 (-42,000,000 micro-units)\n[triage]  Cafe buyer deducted damaged 5lb bag credit memo #CM-19 on ACH wire.\nACTION:   Posting halted. Click 'Run Deterministic Match' to link Credit Memo #CM-19."
+        variance: {
+          bankDeposit: "1807.80",
+          csv: [
+            "id,type,currency,gross,fee,note",
+            "TX-2001,charge,USD,640.00,18.86,Sample order #2001 (2.9% + $0.30)",
+            "TX-2002,charge,USD,820.00,24.08,Sample order #2002 (2.9% + $0.30)",
+            "TX-2003,charge,USD,510.00,15.09,Sample order #2003 (2.9% + $0.30)",
+            "TX-2004,refund,USD,-75.00,0.00,Partial item refund on #2001",
+            "TX-2005,adjustment,USD,-14.55,0.00,Shipping label adjustment"
+          ].join("\n")
         },
-        willamette: {
-          label: "MewsLedger // Batch SH-2026-1216 (Willamette Paper Co.)",
-          rows: [
-            ["1040 · POS + Web Clearing", "Combined Daily Settlement", "$6,318.20", "—", "Matched"],
-            ["6120 · POS Terminal Fees", "Card-Present + Online", "$161.80", "—", "Matched"],
-            ["2310 · Custom Order Deposits", "Deferred Bindery Retainers", "—", "$1,450.00", "Matched"],
-            ["4010 · Stationery & Notebooks", "92 Retail & Bindery SKUs", "—", "$5,030.00", "Matched"]
-          ],
-          driftRow: ["2310 · Custom Order Deposits", "Split Gift-Card POS Tender", "$25.00", "—", "Blocked"],
-          cleanLog: "[verify] int64 micro-unit sum: 6,480,000,000 == 6,480,000,000\n[guard]  deferred_liability: PASS (4 custom jobs tracked)\n[guard]  inventory_bounds: PASS (0 negative lots)\n[hash]   sha256:9b12f08e...e771\nSTATUS:  READY TO POST -> QBO Draft #JE-1216-W",
-          driftLog: "[BLOCKED] Split POS tender mismatch!\nvariance: -$25.00 (-25,000,000 micro-units)\n[triage]  POS Order #WP-2091 redeemed $25 store gift card against liability account 2320.\nACTION:   Posting halted. Click 'Run Deterministic Match' to route gift-card clearing."
+        hygiene: {
+          bankDeposit: "1120.00",
+          csv: [
+            "id,type,currency,gross,fee,note",
+            "TX-3001,charge,USD,600.00,17.70,Sample USD order",
+            "TX-3001,charge,USD,600.00,17.70,Accidental duplicate export line",
+            "TX-3002,charge,CAD,140.00,4.36,Unsupported non-USD currency line"
+          ].join("\n")
         }
       };
 
-      var currentKey = "alder";
-      var hasDrift = false;
-      var rowsEl = document.getElementById("wb-rows");
-      var logEl = document.getElementById("wb-log");
-      var labelEl = document.getElementById("wb-batch-label");
-      var dotEl = document.getElementById("wb-dot");
+      var ALLOWED_TYPES = { charge: true, refund: true, adjustment: true };
+      var stateRows = [];
+      var lastDigest = "computing...";
+      var lastAudit = null;
 
-      function render() {
-        var b = batches[currentKey];
-        labelEl.textContent = b.label;
-        var list = hasDrift ? b.rows.concat([b.driftRow]) : b.rows;
-        rowsEl.innerHTML = list.map(function (r) {
-          var isBlocked = r[4] === "Blocked";
-          var cls = isBlocked ? "badge badge-warn" : "badge badge-ok";
-          return "<tr>" +
-            "<td style='font-weight:500;'>" + r[0] + "</td>" +
-            "<td style='color:var(--muted);'>" + r[1] + "</td>" +
-            "<td class='mono'>" + r[2] + "</td>" +
-            "<td class='mono'>" + r[3] + "</td>" +
-            "<td><span class='" + cls + "'>" + r[4] + "</span></td>" +
-            "</tr>";
-        }).join("");
-        logEl.textContent = hasDrift ? b.driftLog : b.cleanLog;
-        dotEl.style.background = hasDrift ? "#B45309" : "#364B3C";
+      function parseCents(raw) {
+        var s = String(raw == null ? "" : raw).trim().replace(/[$,\s]/g, "");
+        if (!/^-?\d+(?:\.\d{1,2})?$/.test(s)) return null;
+        var neg = s.charAt(0) === "-";
+        var body = neg ? s.slice(1) : s;
+        var parts = body.split(".");
+        var dollars = parseInt(parts[0], 10);
+        var cents = parts[1] ? parseInt((parts[1] + "00").slice(0, 2), 10) : 0;
+        var total = dollars * 100 + cents;
+        return neg ? -total : total;
       }
 
-      document.querySelectorAll(".wb-tab[data-batch]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          document.querySelectorAll(".wb-tab[data-batch]").forEach(function (t) {
-            t.classList.remove("active");
-            t.setAttribute("aria-selected", "false");
+      function formatCents(c) {
+        if (c === null || typeof c !== "number" || !isFinite(c)) return "INVALID";
+        var neg = c < 0;
+        var abs = Math.abs(c);
+        var d = Math.floor(abs / 100).toLocaleString("en-US");
+        var r = String(abs % 100).padStart(2, "0");
+        return (neg ? "-$" : "$") + d + "." + r;
+      }
+
+      function centsToPlain(c) {
+        var neg = c < 0;
+        var abs = Math.abs(c);
+        return (neg ? "-" : "") + Math.floor(abs / 100) + "." + String(abs % 100).padStart(2, "0");
+      }
+
+      function parseCsvLine(line) {
+        var out = [];
+        var cur = "";
+        var inQ = false;
+        for (var i = 0; i < line.length; i++) {
+          var ch = line[i];
+          if (ch === '"') {
+            if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+            else { inQ = !inQ; }
+          } else if (ch === "," && !inQ) {
+            out.push(cur.trim());
+            cur = "";
+          } else {
+            cur += ch;
+          }
+        }
+        out.push(cur.trim());
+        return out;
+      }
+
+      function parseCsvText(text) {
+        var lines = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n").filter(function (l) {
+          return l.trim().length > 0 && !l.trim().startsWith("#");
+        });
+        if (lines.length < 2) return [];
+        var headers = parseCsvLine(lines[0]).map(function (h) { return h.toLowerCase(); });
+        var idx = {
+          id: headers.indexOf("id"),
+          type: headers.indexOf("type"),
+          currency: headers.indexOf("currency"),
+          gross: headers.indexOf("gross"),
+          fee: headers.indexOf("fee"),
+          note: headers.indexOf("note")
+        };
+        var parsed = [];
+        for (var r = 1; r < lines.length; r++) {
+          var cols = parseCsvLine(lines[r]);
+          parsed.push({
+            line: r + 1,
+            id: idx.id >= 0 ? (cols[idx.id] || "") : ("ROW-" + r),
+            type: idx.type >= 0 ? (cols[idx.type] || "").toLowerCase() : "charge",
+            currency: idx.currency >= 0 ? (cols[idx.currency] || "USD").toUpperCase() : "USD",
+            grossRaw: idx.gross >= 0 ? (cols[idx.gross] || "0.00") : "0.00",
+            feeRaw: idx.fee >= 0 ? (cols[idx.fee] || "0.00") : "0.00",
+            note: idx.note >= 0 ? (cols[idx.note] || "") : ""
           });
-          btn.classList.add("active");
-          btn.setAttribute("aria-selected", "true");
-          currentKey = btn.getAttribute("data-batch");
-          hasDrift = false;
-          render();
-        });
-      });
+        }
+        return parsed;
+      }
 
-      document.getElementById("btn-drift").addEventListener("click", function () {
-        hasDrift = true;
-        render();
-      });
-      document.getElementById("btn-match").addEventListener("click", function () {
-        hasDrift = false;
-        render();
-      });
-      render();
+      function evaluate() {
+        var bankCents = parseCents(document.getElementById("bank-deposit").value);
+        var seenIds = {};
+        var grossCaptures = 0;
+        var refundsAdj = 0;
+        var totalFees = 0;
+        var expectedNet = 0;
+        var issues = [];
+        var rowResults = [];
 
-      // Billing toggle
-      var mBtn = document.getElementById("bill-monthly");
-      var aBtn = document.getElementById("bill-annual");
-      function setBilling(annual) {
-        mBtn.classList.toggle("active", !annual);
-        aBtn.classList.toggle("active", annual);
-        document.querySelectorAll(".price-num").forEach(function (el) {
-          var v = annual ? el.getAttribute("data-annual") : el.getAttribute("data-monthly");
-          el.innerHTML = "$" + v + "<span> / mo" + (annual ? " (billed annually)" : "") + "</span>";
+        for (var i = 0; i < stateRows.length; i++) {
+          var row = stateRows[i];
+          var g = parseCents(row.grossRaw);
+          var f = parseCents(row.feeRaw);
+          var rowErrs = [];
+
+          if (!row.id.trim()) rowErrs.push("Missing ID");
+          else if (seenIds[row.id]) rowErrs.push("Duplicate ID (" + row.id + ")");
+          else seenIds[row.id] = true;
+
+          if (!ALLOWED_TYPES[row.type]) rowErrs.push("Unsupported type: " + row.type);
+          if (row.currency !== "USD") rowErrs.push("Unsupported currency: " + row.currency);
+          if (g === null) rowErrs.push("Invalid gross amount");
+          if (f === null || f < 0) rowErrs.push("Invalid fee amount");
+
+          var net = (g !== null && f !== null) ? (g - f) : null;
+          if (rowErrs.length === 0) {
+            if (row.type === "charge") grossCaptures += g;
+            else refundsAdj += g;
+            totalFees += f;
+            expectedNet += net;
+          } else {
+            issues.push("Line " + row.line + " [" + (row.id || "?") + "]: " + rowErrs.join("; "));
+          }
+          rowResults.push({ row: row, g: g, f: f, net: net, errs: rowErrs });
+        }
+
+        if (bankCents === null) issues.push("Actual Bank Deposit is not a valid USD decimal amount.");
+        var variance = (bankCents !== null) ? (bankCents - expectedNet) : null;
+        var balanced = (issues.length === 0 && stateRows.length > 0 && variance === 0);
+
+        return {
+          bankCents: bankCents,
+          grossCaptures: grossCaptures,
+          refundsAdj: refundsAdj,
+          totalFees: totalFees,
+          expectedNet: expectedNet,
+          variance: variance,
+          issues: issues,
+          rowResults: rowResults,
+          balanced: balanced
+        };
+      }
+
+      function computeSha256(payloadStr, callback) {
+        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+          var data = new TextEncoder().encode(payloadStr);
+          window.crypto.subtle.digest("SHA-256", data).then(function (buf) {
+            var arr = Array.from(new Uint8Array(buf));
+            callback(arr.map(function (b) { return b.toString(16).padStart(2, "0"); }).join(""));
+          }).catch(function () {
+            callback("unavailable");
+          });
+        } else {
+          callback("unavailable");
+        }
+      }
+
+      function makeCell(text, className) {
+        var td = document.createElement("td");
+        if (className) td.className = className;
+        td.textContent = text;
+        return td;
+      }
+
+      function renderTable(audit) {
+        var tbody = document.getElementById("wb-rows");
+        tbody.textContent = "";
+        audit.rowResults.forEach(function (item, idx) {
+          var tr = document.createElement("tr");
+          tr.appendChild(makeCell(String(item.row.line), "mono"));
+          tr.appendChild(makeCell(item.row.id, "mono"));
+          tr.appendChild(makeCell(item.row.type));
+          tr.appendChild(makeCell(item.row.currency, "mono"));
+
+          var tdGross = document.createElement("td");
+          var inGross = document.createElement("input");
+          inGross.type = "text";
+          inGross.className = "cell-num mono";
+          inGross.value = item.row.grossRaw;
+          inGross.setAttribute("aria-label", "Gross amount for " + item.row.id);
+          inGross.addEventListener("input", function () {
+            stateRows[idx].grossRaw = inGross.value;
+            syncOutputsOnly();
+          });
+          tdGross.appendChild(inGross);
+          tr.appendChild(tdGross);
+
+          var tdFee = document.createElement("td");
+          var inFee = document.createElement("input");
+          inFee.type = "text";
+          inFee.className = "cell-num mono";
+          inFee.value = item.row.feeRaw;
+          inFee.setAttribute("aria-label", "Fee amount for " + item.row.id);
+          inFee.addEventListener("input", function () {
+            stateRows[idx].feeRaw = inFee.value;
+            syncOutputsOnly();
+          });
+          tdFee.appendChild(inFee);
+          tr.appendChild(tdFee);
+
+          var tdNet = makeCell(item.net !== null ? formatCents(item.net) : "ERR", "mono");
+          tdNet.setAttribute("data-net-cell", String(idx));
+          tr.appendChild(tdNet);
+
+          var tdBadge = document.createElement("td");
+          tdBadge.setAttribute("data-badge-cell", String(idx));
+          var sp = document.createElement("span");
+          sp.className = item.errs.length === 0 ? "badge badge-ok" : "badge badge-err";
+          sp.textContent = item.errs.length === 0 ? "Valid" : "Blocked";
+          tdBadge.appendChild(sp);
+          tr.appendChild(tdBadge);
+
+          tbody.appendChild(tr);
         });
       }
-      mBtn.addEventListener("click", function () { setBilling(false); });
-      aBtn.addEventListener("click", function () { setBilling(true); });
 
-      // Contact form
-      document.getElementById("contact-form").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var name = document.getElementById("name").value.trim();
-        var status = document.getElementById("form-status");
-        status.textContent = "Thank you, " + (name || "friend") + ". Your trial request has been logged — our Portland engineering team will follow up from hello@hazelmews.com within one business day.";
-        this.reset();
+      function updateSummaryAndLog(audit) {
+        lastAudit = audit;
+        document.getElementById("sum-gross").textContent = formatCents(audit.grossCaptures);
+        document.getElementById("sum-refunds").textContent = formatCents(audit.refundsAdj);
+        document.getElementById("sum-fees").textContent = formatCents(-audit.totalFees);
+        document.getElementById("sum-expected").textContent = formatCents(audit.expectedNet);
+
+        var varEl = document.getElementById("sum-variance");
+        varEl.textContent = audit.variance !== null ? formatCents(audit.variance) : "INVALID";
+        varEl.className = "sum-val mono " + (audit.balanced ? "ok" : "err");
+
+        var dot = document.getElementById("wb-dot");
+        var title = document.getElementById("wb-status-title");
+        var journalBtn = document.getElementById("btn-export-journal");
+
+        if (audit.balanced) {
+          dot.style.background = "#364B3C";
+          title.textContent = "BALANCED // Exact $0.00 variance (" + stateRows.length + " USD rows)";
+          journalBtn.disabled = false;
+        } else {
+          dot.style.background = "#992B1B";
+          title.textContent = "BLOCKED // " + (audit.issues.length > 0 ? (audit.issues.length + " data issue(s)") : ("Bank variance " + formatCents(audit.variance)));
+          journalBtn.disabled = true;
+        }
+
+        // Update inline row net/badge without destroying focus
+        audit.rowResults.forEach(function (item, idx) {
+          var netCell = document.querySelector('[data-net-cell="' + idx + '"]');
+          if (netCell) netCell.textContent = item.net !== null ? formatCents(item.net) : "ERR";
+          var bCell = document.querySelector('[data-badge-cell="' + idx + '"]');
+          if (bCell) {
+            bCell.textContent = "";
+            var sp = document.createElement("span");
+            sp.className = item.errs.length === 0 ? "badge badge-ok" : "badge badge-err";
+            sp.textContent = item.errs.length === 0 ? "Valid" : "Blocked";
+            bCell.appendChild(sp);
+          }
+        });
+
+        var canonical = JSON.stringify({
+          bankCents: audit.bankCents,
+          expectedNetCents: audit.expectedNet,
+          varianceCents: audit.variance,
+          rows: audit.rowResults.map(function (r) {
+            return [r.row.id, r.row.type, r.row.currency, r.g, r.f];
+          })
+        });
+
+        function writeLog(hashHex) {
+          lastDigest = hashHex;
+          var lines = [];
+          lines.push("[calc]    expected_net_cents = " + audit.expectedNet + " (" + formatCents(audit.expectedNet) + ")");
+          lines.push("[calc]    actual_bank_cents  = " + (audit.bankCents !== null ? audit.bankCents + " (" + formatCents(audit.bankCents) + ")" : "INVALID"));
+          lines.push("[calc]    variance_cents     = " + (audit.variance !== null ? audit.variance + " (" + formatCents(audit.variance) + ")" : "INVALID"));
+          lines.push("[sha256]  " + (hashHex.length > 24 ? hashHex.slice(0, 16) + "..." + hashHex.slice(-8) : hashHex));
+          lines.push("");
+          if (audit.issues.length > 0) {
+            lines.push("[BLOCKED] Data validation errors:");
+            audit.issues.forEach(function (iss) { lines.push("  - " + iss); });
+          } else if (audit.variance !== 0) {
+            lines.push("[BLOCKED] Unexplained bank deposit variance: " + formatCents(audit.variance));
+            lines.push("Status: Unlocated — inspect gateway fee adjustments, reserve holdbacks, or missing lines before exporting a balanced bookkeeper draft.");
+          } else {
+            lines.push("[PASS] Exact integer-cent parity confirmed.");
+            lines.push("Bookkeeper Review CSV export unlocked.");
+          }
+          document.getElementById("wb-log").textContent = lines.join("\n");
+        }
+
+        writeLog("computing...");
+        computeSha256(canonical, writeLog);
+      }
+
+      function fullRender() {
+        var audit = evaluate();
+        renderTable(audit);
+        updateSummaryAndLog(audit);
+      }
+
+      function syncOutputsOnly() {
+        updateSummaryAndLog(evaluate());
+      }
+
+      function loadSample(key) {
+        var s = SAMPLES[key];
+        document.getElementById("bank-deposit").value = s.bankDeposit;
+        document.getElementById("csv-paste").value = s.csv;
+        stateRows = parseCsvText(s.csv);
+        fullRender();
+      }
+
+      function csvEscape(v) {
+        var s = String(v == null ? "" : v);
+        if (/[",\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+
+      function triggerDownload(filename, content, mime) {
+        var blob = new Blob([content], { type: mime });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      document.querySelectorAll(".wb-tab[data-sample]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".wb-tab[data-sample]").forEach(function (t) { t.classList.remove("active"); });
+          btn.classList.add("active");
+          loadSample(btn.getAttribute("data-sample"));
+        });
       });
+
+      document.getElementById("bank-deposit").addEventListener("input", syncOutputsOnly);
+
+      document.getElementById("btn-parse-csv").addEventListener("click", function () {
+        stateRows = parseCsvText(document.getElementById("csv-paste").value);
+        fullRender();
+      });
+
+      document.getElementById("csv-file").addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          document.getElementById("csv-paste").value = String(reader.result || "");
+          stateRows = parseCsvText(document.getElementById("csv-paste").value);
+          fullRender();
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("btn-add-row").addEventListener("click", function () {
+        var n = stateRows.length + 1;
+        stateRows.push({
+          line: n + 1,
+          id: "TX-MANUAL-" + n,
+          type: "adjustment",
+          currency: "USD",
+          grossRaw: "0.00",
+          feeRaw: "0.00",
+          note: "Manual row"
+        });
+        fullRender();
+      });
+
+      document.getElementById("btn-export-detail").addEventListener("click", function () {
+        if (!lastAudit) return;
+        var out = [["line", "id", "type", "currency", "gross_usd", "fee_usd", "net_usd", "status", "note"].join(",")];
+        lastAudit.rowResults.forEach(function (r) {
+          out.push([
+            r.row.line,
+            csvEscape(r.row.id),
+            csvEscape(r.row.type),
+            csvEscape(r.row.currency),
+            r.g !== null ? centsToPlain(r.g) : "INVALID",
+            r.f !== null ? centsToPlain(r.f) : "INVALID",
+            r.net !== null ? centsToPlain(r.net) : "INVALID",
+            r.errs.length === 0 ? "VALID" : csvEscape("BLOCKED: " + r.errs.join("; ")),
+            csvEscape(r.row.note)
+          ].join(","));
+        });
+        triggerDownload("mewsledger-reconciliation-detail.csv", out.join("\n"), "text/csv;charset=utf-8");
+      });
+
+      document.getElementById("btn-export-report").addEventListener("click", function () {
+        if (!lastAudit) return;
+        var report = [
+          "MewsLedger Local Discrepancy Report",
+          "Generated (UTC): " + new Date().toISOString(),
+          "SHA-256 Digest: " + lastDigest,
+          "Expected Net Payout: " + formatCents(lastAudit.expectedNet),
+          "Actual Bank Deposit: " + formatCents(lastAudit.bankCents),
+          "Variance: " + formatCents(lastAudit.variance),
+          "Status: " + (lastAudit.balanced ? "BALANCED" : "BLOCKED"),
+          "",
+          "Issues:",
+          lastAudit.issues.length ? lastAudit.issues.join("\n") : (lastAudit.variance === 0 ? "None" : "Unlocated bank deposit variance of " + formatCents(lastAudit.variance))
+        ].join("\n");
+        triggerDownload("mewsledger-discrepancy-report.txt", report, "text/plain;charset=utf-8");
+      });
+
+      document.getElementById("btn-export-journal").addEventListener("click", function () {
+        if (!lastAudit || !lastAudit.balanced) return;
+        var rows = [
+          ["review_account_suggestion", "debit_usd", "credit_usd", "memo"].join(","),
+          ["Bank Deposit Clearing (Review)", centsToPlain(lastAudit.bankCents), "0.00", "Verified net payout SHA256 " + lastDigest.slice(0, 12)].join(","),
+          ["Payment Processing Fees (Review)", centsToPlain(lastAudit.totalFees), "0.00", "Sum of validated USD processing fees"].join(",")
+        ];
+        if (lastAudit.refundsAdj < 0) {
+          rows.push(["Refunds & Adjustments (Review)", centsToPlain(Math.abs(lastAudit.refundsAdj)), "0.00", "Net negative refunds and adjustments"].join(","));
+        } else if (lastAudit.refundsAdj > 0) {
+          rows.push(["Adjustments Credit (Review)", "0.00", centsToPlain(lastAudit.refundsAdj), "Net positive adjustments"].join(","));
+        }
+        rows.push(["Gross Retail Captures (Review)", "0.00", centsToPlain(lastAudit.grossCaptures), "Validated USD charge lines"].join(","));
+        triggerDownload("mewsledger-bookkeeper-review-draft.csv", rows.join("\n"), "text/csv;charset=utf-8");
+      });
+
+      document.getElementById("btn-copy-email").addEventListener("click", function () {
+        var email = "xiao@hazelmews.com";
+        var status = document.getElementById("copy-status");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(function () {
+            status.textContent = "Copied xiao@hazelmews.com to clipboard.";
+          }).catch(function () {
+            status.textContent = "Direct email: xiao@hazelmews.com";
+          });
+        } else {
+          status.textContent = "Direct email: xiao@hazelmews.com";
+        }
+      });
+
+      loadSample("balanced");
     })();
   </script>
 </body>

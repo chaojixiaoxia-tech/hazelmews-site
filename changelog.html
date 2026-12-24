@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Changelog — MewsLedger Releases | Hazel Mews</title>
-  <meta name="description" content="Release history and engineering updates for MewsLedger by Hazel Mews Studio LLC." />
+  <title>Changelog — MewsLedger | Hazel Mews</title>
+  <meta name="description" content="Public release log for MewsLedger by Hazel Mews." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,13 +19,13 @@
         <span class="brand-name serif">Hazel Mews</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="/product.html">Product &amp; Architecture</a>
-        <a href="/#pricing">Pricing</a>
+        <a href="/#workbench">Reconciler Tool</a>
+        <a href="/product.html">How It Works</a>
         <a href="/changelog.html" class="active">Changelog</a>
         <a href="/about.html">About</a>
       </nav>
       <div class="nav-cta">
-        <a href="/#contact" class="btn btn-primary btn-sm">Request Trial</a>
+        <a href="/#workbench" class="btn btn-primary btn-sm">Open Free Tool</a>
       </div>
     </div>
   </header>
@@ -33,105 +33,30 @@
   <main>
     <section class="page-hero">
       <div class="container">
-        <div class="eyebrow">Product Updates</div>
+        <div class="eyebrow">Public Release Log</div>
         <h1>Changelog</h1>
-        <p>Shipped improvements to the MewsLedger reconciliation engine, ERP migration compiler, and Shopify / QuickBooks Online integrations.</p>
+        <p>Verified public updates shipped to the live MewsLedger browser reconciliation tool.</p>
       </div>
     </section>
 
-    <section style="border-bottom: none; padding-top: 24px;">
+    <section style="border-bottom: none; padding-top: 20px;">
       <div class="container">
         <article class="release-item">
           <div class="release-meta">
-            <div class="release-ver mono">v1.4.2</div>
-            <div>December 18, 2026</div>
+            <div class="release-ver mono">Initial Public Release</div>
+            <div>December 24, 2026</div>
           </div>
           <div>
-            <h3 style="margin-bottom: 10px;">Multi-currency FX fee splitting &amp; Shop Pay Installments parity</h3>
-            <p style="color: var(--muted); margin-bottom: 12px;">Improved deterministic handling for Canadian and UK cross-border orders settled into USD bank accounts, separating Shopify FX conversion margins from merchant processing fees into distinct QuickBooks Online expense lines.</p>
+            <h3 style="margin-bottom: 10px;">Browser-local Shopify USD payout reconciler &amp; discrepancy checker</h3>
+            <p style="color: var(--muted); margin-bottom: 12px;">
+              Launched the first public version of MewsLedger at <span class="mono">hazelmews.com</span>. Merchants and bookkeepers can load synthetic sample payouts, paste or upload their own Shopify Payments USD CSV files, edit line amounts or actual bank deposits live, detect single-cent variance or duplicate transaction IDs in exact integer cents, compute a Web Crypto SHA-256 batch digest, and export reconciliation CSVs and discrepancy reports without uploading financial records to any server.
+            </p>
             <div class="pill-list">
-              <span class="pill">Shopify Payments</span>
-              <span class="pill">FX Micro-Unit Rounding</span>
-              <span class="pill">QBO Journal Drafts</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="release-item">
-          <div class="release-meta">
-            <div class="release-ver mono">v1.4.0</div>
-            <div>November 4, 2026</div>
-          </div>
-          <div>
-            <h3 style="margin-bottom: 10px;">Read-only AI discrepancy triage &amp; downloadable CPA audit bundles</h3>
-            <p style="color: var(--muted); margin-bottom: 12px;">Added structured variance explainers for unmatched payout batches and one-click ZIP exports containing JSON ledger snapshots, SHA-256 batch digests, and line-level order references for year-end bookkeeper review.</p>
-            <div class="pill-list">
-              <span class="pill">Variance Triage</span>
-              <span class="pill">Audit Bundle Export</span>
-              <span class="pill">Zero Auto-Mutation</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="release-item">
-          <div class="release-meta">
-            <div class="release-ver mono">v1.3.1</div>
-            <div>September 19, 2026</div>
-          </div>
-          <div>
-            <h3 style="margin-bottom: 10px;">Wholesale Net-30 invoice reconciliation &amp; roast/production batch sync</h3>
-            <p style="color: var(--muted); margin-bottom: 12px;">Extended Shopify B2B draft-order syncing to reconcile ACH partial payments against QuickBooks Online Accounts Receivable without creating duplicate sales-tax liabilities.</p>
-            <div class="pill-list">
-              <span class="pill">Shopify B2B</span>
-              <span class="pill">ACH Partial Match</span>
-              <span class="pill">Location Classes</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="release-item">
-          <div class="release-meta">
-            <div class="release-ver mono">v1.2.0</div>
-            <div>July 8, 2026</div>
-          </div>
-          <div>
-            <h3 style="margin-bottom: 10px;">Declarative ERP Migration Compiler (<span class="mono">mews-migrate</span>)</h3>
-            <p style="color: var(--muted); margin-bottom: 12px;">Shipped our dry-run catalog and historical order migration compiler supporting Lightspeed Retail, Square POS, and QuickBooks Desktop IIF exports, complete with SKU deduplication and rollback snapshots.</p>
-            <div class="pill-list">
-              <span class="pill">mews-migrate CLI</span>
-              <span class="pill">Lightspeed &amp; Square</span>
-              <span class="pill">Dry-Run Proofs</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="release-item">
-          <div class="release-meta">
-            <div class="release-ver mono">v1.1.0</div>
-            <div>April 22, 2026</div>
-          </div>
-          <div>
-            <h3 style="margin-bottom: 10px;">Gusto payroll class mapping &amp; multi-location inventory guards</h3>
-            <p style="color: var(--muted); margin-bottom: 12px;">Added store-level payroll allocation templates for teams operating both retail storefronts and fulfillment warehouses, alongside negative-stock invariant alerts.</p>
-            <div class="pill-list">
-              <span class="pill">Gusto Sync</span>
-              <span class="pill">Multi-Location</span>
-              <span class="pill">Inventory Guards</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="release-item">
-          <div class="release-meta">
-            <div class="release-ver mono">v1.0.0</div>
-            <div>January 14, 2026</div>
-          </div>
-          <div>
-            <h3 style="margin-bottom: 10px;">General availability of MewsLedger for independent Shopify retailers</h3>
-            <p style="color: var(--muted); margin-bottom: 12px;">Graduated out of our 2025 Portland pilot cohort with deterministic 64-bit integer payout reconciliation, automated QuickBooks Online clearing entries, and daily variance alerts.</p>
-            <div class="pill-list">
-              <span class="pill">GA Release</span>
-              <span class="pill">Integer Ledger Core</span>
+              <span class="pill">Integer-Cent Math</span>
+              <span class="pill">CSV Paste &amp; Upload</span>
+              <span class="pill">Duplicate ID Guard</span>
+              <span class="pill">Web Crypto SHA-256</span>
+              <span class="pill">3 Local Exports</span>
             </div>
           </div>
         </article>
@@ -142,10 +67,10 @@
   <footer>
     <div class="container">
       <div class="footer-bottom" style="padding-top: 0;">
-        <div>&copy; 2026 Hazel Mews Studio LLC &middot; Portland, Oregon</div>
-        <div style="display: flex; gap: 18px;">
-          <a href="/">Home</a>
-          <a href="/product.html">Product</a>
+        <div>&copy; 2026 Hazel Mews &middot; Independent Retail Operations Software</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+          <a href="/">Tool</a>
+          <a href="/product.html">How It Works</a>
           <a href="/about.html">About</a>
           <a href="/privacy.html">Privacy</a>
           <a href="/terms.html">Terms</a>

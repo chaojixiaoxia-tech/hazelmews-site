@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MewsLedger Architecture — Deterministic Commerce Reconciliation | Hazel Mews</title>
-  <meta name="description" content="How MewsLedger reconciles Shopify payouts, QuickBooks Online journals, and legacy ERP catalog migrations using integer micro-unit ledgers and formal invariant verification." />
+  <title>How MewsLedger Works — Local Payout Reconciliation &amp; R&amp;D | Hazel Mews</title>
+  <meta name="description" content="Technical specification of MewsLedger's browser-local integer-cent Shopify payout reconciliation engine, CSV input schema, and early-stage ERP migration research." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,13 +19,13 @@
         <span class="brand-name serif">Hazel Mews</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="/product.html" class="active">Product &amp; Architecture</a>
-        <a href="/#pricing">Pricing</a>
+        <a href="/#workbench">Reconciler Tool</a>
+        <a href="/product.html" class="active">How It Works</a>
         <a href="/changelog.html">Changelog</a>
         <a href="/about.html">About</a>
       </nav>
       <div class="nav-cta">
-        <a href="/#contact" class="btn btn-primary btn-sm">Request Trial</a>
+        <a href="/#workbench" class="btn btn-primary btn-sm">Open Free Tool</a>
       </div>
     </div>
   </header>
@@ -33,10 +33,10 @@
   <main>
     <section class="page-hero">
       <div class="container">
-        <div class="eyebrow">MewsLedger v1.4 &middot; Product &amp; Engineering</div>
-        <h1>Deterministic reconciliation for <em>messy real-world retail.</em></h1>
+        <div class="eyebrow">MewsLedger &middot; Technical Overview</div>
+        <h1>Exact integer-cent reconciliation, <em>entirely in your browser.</em></h1>
         <p>
-          Standard storefront connectors break the moment an order involves split POS tenders, partial international refunds, duty adjustments, or legacy ERP exports. MewsLedger treats retail accounting as a verifiable state machine rather than a best-effort webhook script.
+          MewsLedger parses Shopify Payments USD transaction exports directly inside your browser tab, computes expected payout totals in exact integer cents, flags duplicate IDs or unsupported currencies, and blocks balanced journal export whenever a single cent is unaccounted for.
         </p>
       </div>
     </section>
@@ -45,51 +45,48 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="kicker">Core Engine</div>
-            <h2>Three layers, zero silent ledger drift.</h2>
+            <div class="kicker">Implemented Today</div>
+            <h2>What the live tool actually checks.</h2>
           </div>
           <p class="section-note">
-            Every sync run produces an immutable audit bundle that a bookkeeper can inspect before a single journal entry posts to QuickBooks Online.
+            Every rule below runs directly in client-side JavaScript on <a href="/#workbench" style="text-decoration: underline; color: var(--ink);">the home workbench</a> — no server upload, no opaque cloud sync.
           </p>
         </div>
 
         <div class="grid-3">
           <article class="card">
             <div>
-              <div class="card-idx">01 / LEDGER CORE</div>
-              <h3 style="margin: 10px 0 12px;">Integer Micro-Unit Matching</h3>
-              <p>All currency values are normalized to 64-bit integer micro-units at ingestion. Payout batches, processing fees, chargeback reserves, and multi-currency FX settlements must balance to exact zero before commit.</p>
+              <div class="card-idx">01 / INTEGER CENTS</div>
+              <h3 style="margin: 8px 0 10px;">Zero Float Rounding Drift</h3>
+              <p>Decimal dollar strings are parsed directly into integer cents before summation. Expected net deposit equals Gross Sales minus Refunds minus Processing Fees plus Adjustments.</p>
             </div>
             <div class="pill-list">
-              <span class="pill">Zero Float Drift</span>
-              <span class="pill">Double-Entry Checks</span>
-              <span class="pill">Idempotent Replay</span>
+              <span class="pill">Exact Cent Math</span>
+              <span class="pill">$0.01 Variance Guard</span>
             </div>
           </article>
 
           <article class="card">
             <div>
-              <div class="card-idx">02 / MIGRATION COMPILER</div>
-              <h3 style="margin: 10px 0 12px;">Declarative ERP &amp; Catalog Compiler</h3>
-              <p>An AST-driven migration pipeline (<span class="mono">mews-migrate</span>) transforms legacy POS exports (Lightspeed, Square, QuickBooks Desktop IIF) into normalized Shopify SKUs, tax classes, and COGS mappings with pre-flight invariant proofs.</p>
+              <div class="card-idx">02 / DATA HYGIENE</div>
+              <h3 style="margin: 8px 0 10px;">Duplicate &amp; Currency Gates</h3>
+              <p>Each imported row is validated for unique transaction IDs, supported transaction types (charge, refund, adjustment), and single-currency USD scope before clearing.</p>
             </div>
             <div class="pill-list">
-              <span class="pill">Schema Diffs</span>
-              <span class="pill">Dry-Run Proofs</span>
-              <span class="pill">Rollback Snapshots</span>
+              <span class="pill">Duplicate ID Catch</span>
+              <span class="pill">USD Scope Guard</span>
             </div>
           </article>
 
           <article class="card">
             <div>
-              <div class="card-idx">03 / VARIANCE TRIAGE</div>
-              <h3 style="margin: 10px 0 12px;">AI-Assisted Root-Cause Explanations</h3>
-              <p>When a settlement batch fails strict parity, our read-only reasoning layer traces order timelines, gateway logs, and prior credit memos to draft a plain-English explanation — while keeping all accounting writes 100% deterministic.</p>
+              <div class="card-idx">03 / AUDITABLE EXPORTS</div>
+              <h3 style="margin: 8px 0 10px;">Bookkeeper Review Bundles</h3>
+              <p>Computes a real SHA-256 digest via Web Crypto API over the normalized transaction set and exports line-level CSV, discrepancy reports, and balanced review drafts.</p>
             </div>
             <div class="pill-list">
-              <span class="pill">Read-Only Triage</span>
-              <span class="pill">Human Approval Gate</span>
-              <span class="pill">Audit Trail Export</span>
+              <span class="pill">Web Crypto SHA-256</span>
+              <span class="pill">100% Local Data</span>
             </div>
           </article>
         </div>
@@ -100,34 +97,31 @@
       <div class="container">
         <div class="grid-2" style="align-items: start; gap: 36px;">
           <div>
-            <div class="kicker">Verification Pipeline</div>
-            <h2 style="margin-bottom: 16px;">Every batch is checked against formal invariants.</h2>
-            <p style="color: var(--muted); margin-bottom: 16px;">
-              Before MewsLedger posts a clearing journal entry to QuickBooks Online or updates inventory cost layers, the verification engine evaluates five non-negotiable constraints:
+            <div class="kicker">CSV Input Format</div>
+            <h2 style="margin-bottom: 14px;">Standard columns supported today.</h2>
+            <p style="color: var(--muted); margin-bottom: 14px;">
+              Paste or upload any UTF-8 CSV containing these header columns (compatible with standard Shopify Payments payout transaction exports):
             </p>
             <ul class="feature-list">
-              <li><strong>Net Payout Parity:</strong> Gross captured sales minus refunds, gateway fees, and reserve holdbacks equals exact bank deposit cents.</li>
-              <li><strong>Non-Negative Inventory Bounds:</strong> Committed fulfillments cannot silently drive tracked warehouse lots below zero without raising a cycle-count exception.</li>
-              <li><strong>Refund Ceiling Guard:</strong> Cumulative refunded micro-units per order line never exceed settled capture amounts across split payment tenders.</li>
-              <li><strong>Deterministic Re-Run Hash:</strong> Re-ingesting the same Shopify payout window produces a byte-identical journal payload hash.</li>
-              <li><strong>Gusto &amp; Payroll Allocation Isolation:</strong> Store-level payroll entries map cleanly to location classes without polluting retail COGS clearing accounts.</li>
+              <li><span class="mono">id</span> — Unique transaction or payout line identifier (checked for duplicates).</li>
+              <li><span class="mono">type</span> — <span class="mono">charge</span>, <span class="mono">refund</span>, or <span class="mono">adjustment</span>.</li>
+              <li><span class="mono">currency</span> — Must be <span class="mono">USD</span> in the current single-currency release.</li>
+              <li><span class="mono">gross</span> — Positive for captures, negative for refunds/clawbacks (e.g. <span class="mono">245.00</span> or <span class="mono">-45.00</span>).</li>
+              <li><span class="mono">fee</span> — Gateway processing fee deducted from payout (e.g. <span class="mono">7.41</span>).</li>
+              <li><span class="mono">note</span> — Optional order reference or memo for bookkeeper review.</li>
             </ul>
           </div>
 
-          <div class="spec-box mono" aria-label="Sample CLI verification output">
-<span class="dim">$ mews-ledger verify --workspace alder-loom --batch SH-2026-1221</span>
+          <div class="spec-box mono" aria-label="CSV input format example"><span class="dim"># Sample UTF-8 CSV accepted by MewsLedger Workbench</span>
+id,type,currency,gross,fee,note
+TX-2026-1001,charge,USD,420.00,12.48,Order #1041 Ceramic Dinner Set
+TX-2026-1002,charge,USD,185.00,5.67,Order #1042 Linen Table Runner
+TX-2026-1003,refund,USD,-65.00,0.00,Partial refund Order #1041
+TX-2026-1004,adjustment,USD,-14.62,0.00,Carrier label adjustment
 
-<span class="kw">[ingest]</span>   Shopify Payout #po_9f41c8e  (48 orders, 3 refunds, 1 FX adj)
-<span class="kw">[ingest]</span>   QuickBooks Clearing Acct    1040-Shopify-Clearing
-<span class="kw">[check 1]</span>  double_entry_zero_sum       <span class="ok">PASS</span>  (debit=1842910  credit=1842910)
-<span class="kw">[check 2]</span>  refund_ceiling_invariant    <span class="ok">PASS</span>  (3/3 partial refunds bounded)
-<span class="kw">[check 3]</span>  fx_fee_split_cad_usd        <span class="ok">PASS</span>  (variance=0 micro-cents)
-<span class="kw">[check 4]</span>  sku_cogs_mapping_coverage   <span class="ok">PASS</span>  (420/420 SKUs mapped)
-<span class="kw">[check 5]</span>  idempotency_digest          <span class="ok">sha256:8d3a...f19c</span>
-
-<span class="ok">READY TO POST</span> -> QBO JournalDraft #JE-2026-1221-A (14 lines, $18,429.10)
-<span class="dim"># Review &amp; approve in MewsLedger UI or run: mews-ledger commit --dry-run=false</span>
-          </div>
+<span class="dim"># Formula evaluated locally in integer cents:</span>
+<span class="ok">expected_net_cents = sum(gross_cents - fee_cents)</span>
+<span class="kw">variance_cents     = actual_bank_cents - expected_net_cents</span></div>
         </div>
       </div>
     </section>
@@ -136,38 +130,36 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="kicker">Applied R&amp;D</div>
-            <h2>Active engineering research at Hazel Mews.</h2>
+            <div class="kicker">Early-Stage R&amp;D</div>
+            <h2>What we are researching next.</h2>
           </div>
           <p class="section-note">
-            Beyond daily SMB operations, we invest in long-horizon compiler and verification research for messy small-business financial migrations.
+            Clearly separated from today's live browser tool: these are open engineering problems we are actively prototyping.
           </p>
         </div>
 
         <div class="grid-2">
           <article class="card">
             <div>
-              <div class="card-idx">RESEARCH TRACK A</div>
-              <h3 style="margin: 10px 0 12px;">Automated Schema Synthesis for Legacy ERP Exports</h3>
-              <p>Independent retailers migrating off 10-year-old desktop POS and bookkeeping systems often inherit inconsistent SKU taxonomies, undocumented tax overrides, and merged historical bundles. We are researching program-synthesis passes that infer deterministic migration rules from sample historical invoices and verify them against closed fiscal periods.</p>
+              <div class="card-idx">RESEARCH TRACK 01</div>
+              <h3 style="margin: 8px 0 10px;">Legacy POS &amp; ERP Migration Verification</h3>
+              <p>How to infer candidate field-mapping and SKU-normalization rules from incomplete legacy POS/ERP CSV exports, then verify pre- and post-migration financial and stock parity against historical closed settlement periods before importing into Shopify or QuickBooks.</p>
             </div>
             <div class="pill-list">
-              <span class="pill">AST Transforms</span>
-              <span class="pill">Property-Based Testing</span>
-              <span class="pill">Legacy IIF / CSV</span>
+              <span class="pill">In Research</span>
+              <span class="pill">Historical Parity Checks</span>
             </div>
           </article>
 
           <article class="card">
             <div>
-              <div class="card-idx">RESEARCH TRACK B</div>
-              <h3 style="margin: 10px 0 12px;">Multi-Step Discrepancy Resolution Across Split Gateways</h3>
-              <p>When a single order spans Shopify Payments, Shop Pay Installments, store credit, and a partial customs return, reconciling across asynchronous webhook windows becomes a combinatorial search problem. We evaluate frontier reasoning models to propose candidate reconciliation proofs that our deterministic checker validates in milliseconds.</p>
+              <div class="card-idx">RESEARCH TRACK 02</div>
+              <h3 style="margin: 8px 0 10px;">Multi-Batch Workspace &amp; Bookkeeper Mapping</h3>
+              <p>Future optional paid workflow for stores reconciling multiple weekly payouts: saving custom chart-of-accounts templates, tracking recurring fee patterns, and validating QuickBooks Online journal import formats in a sandboxed environment.</p>
             </div>
             <div class="pill-list">
-              <span class="pill">Proof-Carrying Proposals</span>
-              <span class="pill">Deterministic Verifier</span>
-              <span class="pill">Zero Auto-Mutation</span>
+              <span class="pill">Planned Roadmap</span>
+              <span class="pill">Bookkeeper Templates</span>
             </div>
           </article>
         </div>
@@ -177,43 +169,16 @@
 
   <footer>
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <a href="/" class="brand" style="margin-bottom: 12px;">
-            <span class="brand-mark">HM</span>
-            <span class="brand-name serif">Hazel Mews</span>
-          </a>
-          <p style="max-width: 280px;">Deterministic commerce reconciliation and operations software built in Portland's Pearl District for independent retail teams.</p>
+      <div class="footer-bottom" style="padding-top: 0;">
+        <div>&copy; 2026 Hazel Mews &middot; Independent Retail Operations Software</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+          <a href="/">Tool</a>
+          <a href="/changelog.html">Changelog</a>
+          <a href="/about.html">About</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
+          <a href="mailto:xiao@hazelmews.com">xiao@hazelmews.com</a>
         </div>
-        <div class="footer-col">
-          <h4>Product</h4>
-          <ul>
-            <li><a href="/product.html">MewsLedger Architecture</a></li>
-            <li><a href="/#workbench">Live Reconciliation Demo</a></li>
-            <li><a href="/#pricing">Pricing</a></li>
-            <li><a href="/changelog.html">Changelog</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Company</h4>
-          <ul>
-            <li><a href="/about.html">About Hazel Mews</a></li>
-            <li><a href="/#customers">Customer Stories</a></li>
-            <li><a href="/#contact">Request Trial</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Legal &amp; Contact</h4>
-          <ul>
-            <li><a href="/privacy.html">Privacy Policy</a></li>
-            <li><a href="/terms.html">Terms of Service</a></li>
-            <li><a href="mailto:hello@hazelmews.com">hello@hazelmews.com</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <div>&copy; 2026 Hazel Mews Studio LLC &middot; NW Glisan St, Portland, OR 97209</div>
-        <div class="mono" style="font-size: 12px;">MewsLedger v1.4.2 &middot; All systems operational</div>
       </div>
     </div>
   </footer>
